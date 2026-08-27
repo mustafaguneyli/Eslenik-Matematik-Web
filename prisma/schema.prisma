@@ -1,0 +1,600 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  STUDENT
+  MODERATOR
+  CONTENT_EDITOR
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum ExamType {
+  LGS
+  TYT
+  AYT
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  HIDDEN
+  SCHEDULED
+}
+
+enum CommentStatus {
+  PUBLISHED
+  PENDING
+  HIDDEN
+  DELETED
+}
+
+enum FavoriteType {
+  PDF
+  QUESTION
+  FLASHCARD
+}
+
+enum SavedQuestionType {
+  LATER
+  WRONG
+}
+
+enum NotificationType {
+  INFO
+  STREAK
+  BADGE
+  CONTENT
+  REMINDER
+}
+
+enum ActivityType {
+  PDF_VIEW
+  PDF_START
+  PDF_COMPLETE
+  QUESTION_ATTEMPT
+  VIDEO_VIEW
+  COMMENT_CREATED
+  FAVORITE_ADDED
+  DAILY_QUESTION_ANSWER
+  MOCK_EXAM_SAVED
+  STREAK_EARNED
+}
+
+model User {
+  id                   String                @id @default(cuid())
+  email                String                @unique
+  passwordHash         String
+  role                 UserRole              @default(STUDENT)
+  isGuest              Boolean               @default(false)
+  isActive             Boolean               @default(true)
+  isBanned             Boolean               @default(false)
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  profile              Profile?
+  comments             Comment[]
+  commentLikes         CommentLike[]
+  questionAttempts     QuestionAttempt[]
+  favorites            Favorite[]
+  savedQuestions       SavedQuestion[]
+  userBadges           UserBadge[]
+  dailyQuestionAnswers DailyQuestionAnswer[]
+  mockExams            MockExam[]
+  netRecords           NetRecord[]
+  notifications        Notification[]
+  activityLogs         ActivityLog[]
+  pdfViews             PdfView[]
+  videoViews           VideoView[]
+  streakDays           StreakDay[]
+  topicStats           UserTopicStat[]
+  pdfProgress          UserPdfProgress[]
+}
+
+model Profile {
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  username             String   @unique
+  displayName          String?
+  avatarUrl            String?
+  examType             ExamType @default(TYT)
+  classLevel           String?
+  bio                  String?
+  streakCurrent        Int      @default(0)
+  streakBest           Int      @default(0)
+  totalSolved          Int      @default(0)
+  totalCorrect         Int      @default(0)
+  totalWrong           Int      @default(0)
+  totalVideoViews      Int      @default(0)
+  totalStudyMinutes    Int      @default(0)
+  targetDailyQuestions Int      @default(30)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Exam {
+  id             String         @id @default(cuid())
+  type           ExamType       @unique
+  name           String
+  slug           String         @unique
+  description    String?
+  subjects       Subject[]
+  pdfs           PdfResource[]
+  questions      Question[]
+  flashcards     Flashcard[]
+  dailyQuestions DailyQuestion[]
+  mockExams      MockExam[]
+  netRecords     NetRecord[]
+}
+
+model Subject {
+  id          String        @id @default(cuid())
+  examId      String
+  name        String
+  slug        String
+  description String?
+  exam        Exam          @relation(fields: [examId], references: [id], onDelete: Cascade)
+  topics      Topic[]
+  pdfs        PdfResource[]
+  questions   Question[]
+
+  @@unique([examId, slug])
+  @@index([examId])
+}
+
+model Topic {
+  id          String          @id @default(cuid())
+  subjectId   String
+  name        String
+  slug        String
+  description String?
+  subject     Subject         @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  subTopics   SubTopic[]
+  pdfs        PdfResource[]
+  questions   Question[]
+  flashcards  Flashcard[]
+  userStats   UserTopicStat[]
+
+  @@unique([subjectId, slug])
+  @@index([subjectId])
+}
+
+model SubTopic {
+  id          String        @id @default(cuid())
+  topicId     String
+  name        String
+  slug        String
+  description String?
+  topic       Topic         @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  pdfs        PdfResource[]
+  questions   Question[]
+
+  @@unique([topicId, slug])
+  @@index([topicId])
+}
+
+model LearningOutcome {
+  id            String                  @id @default(cuid())
+  code          String                  @unique
+  title         String
+  description   String?
+  pdfLinks      PdfLearningOutcome[]
+  questionLinks QuestionLearningOutcome[]
+}
+
+model PdfResource {
+  id                       String               @id @default(cuid())
+  title                    String
+  slug                     String               @unique
+  description              String?
+  coverImage               String?
+  pdfPath                  String?
+  questionCount            Int                  @default(0)
+  difficulty               Difficulty           @default(MEDIUM)
+  viewCount                Int                  @default(0)
+  openCount                Int                  @default(0)
+  solveStartCount          Int                  @default(0)
+  completionCount          Int                  @default(0)
+  favoriteCount            Int                  @default(0)
+  commentCount             Int                  @default(0)
+  averageSuccessRate       Float                @default(0)
+  averageCompletionMinutes Float                @default(0)
+  downloadEnabled          Boolean              @default(false)
+  status                   ContentStatus        @default(DRAFT)
+  publishedAt              DateTime?
+  createdAt                DateTime             @default(now())
+  updatedAt                DateTime             @updatedAt
+  examId                   String
+  subjectId                String
+  topicId                  String
+  subTopicId               String?
+  youtubeUrl               String?
+  answerKey                String?
+  exam                     Exam                 @relation(fields: [examId], references: [id], onDelete: Restrict)
+  subject                  Subject              @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  topic                    Topic                @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  subTopic                 SubTopic?            @relation(fields: [subTopicId], references: [id], onDelete: SetNull)
+  outcomes                 PdfLearningOutcome[]
+  questions                Question[]
+  comments                 Comment[]
+  favorites                Favorite[]
+  pdfViews                 PdfView[]
+  videos                   Video[]
+  progress                 UserPdfProgress[]
+
+  @@index([examId, status])
+  @@index([subjectId, topicId])
+  @@index([subTopicId])
+}
+
+model Question {
+  id                 String                  @id @default(cuid())
+  pdfId              String
+  number             Int
+  imageUrl           String?
+  content            String
+  latex              String?
+  difficulty         Difficulty              @default(MEDIUM)
+  examId             String
+  subjectId          String
+  topicId            String
+  subTopicId         String?
+  correctOption      String
+  explanation        String?
+  videoUrl           String?
+  viewCount          Int                     @default(0)
+  answerCount        Int                     @default(0)
+  correctCount       Int                     @default(0)
+  wrongCount         Int                     @default(0)
+  averageTimeSeconds Float                   @default(0)
+  createdAt          DateTime                @default(now())
+  updatedAt          DateTime                @updatedAt
+  pdf                PdfResource             @relation(fields: [pdfId], references: [id], onDelete: Cascade)
+  exam               Exam                    @relation(fields: [examId], references: [id], onDelete: Restrict)
+  subject            Subject                 @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  topic              Topic                   @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  subTopic           SubTopic?               @relation(fields: [subTopicId], references: [id], onDelete: SetNull)
+  options            QuestionOption[]
+  outcomes           QuestionLearningOutcome[]
+  attempts           QuestionAttempt[]
+  favorites          Favorite[]
+  savedBy            SavedQuestion[]
+  videos             Video[]
+
+  @@unique([pdfId, number])
+  @@index([topicId, difficulty])
+  @@index([examId, subjectId])
+}
+
+model QuestionOption {
+  id         String   @id @default(cuid())
+  questionId String
+  key        String
+  text       String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, key])
+}
+
+model QuestionAttempt {
+  id               String   @id @default(cuid())
+  userId           String
+  questionId       String
+  selectedOption   String
+  isCorrect        Boolean
+  timeSpentSeconds Int      @default(0)
+  createdAt        DateTime @default(now())
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question         Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([questionId])
+}
+
+model Comment {
+  id        String        @id @default(cuid())
+  pdfId     String
+  userId    String
+  authorName String?
+  parentId  String?
+  content   String
+  status    CommentStatus @default(PUBLISHED)
+  likeCount Int           @default(0)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  pdf       PdfResource   @relation(fields: [pdfId], references: [id], onDelete: Cascade)
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent    Comment?      @relation("CommentReplies", fields: [parentId], references: [id], onDelete: SetNull)
+  replies   Comment[]     @relation("CommentReplies")
+  likes     CommentLike[]
+
+  @@index([pdfId, status])
+  @@index([userId])
+}
+
+model CommentLike {
+  id        String   @id @default(cuid())
+  userId    String
+  commentId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comment   Comment  @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, commentId])
+}
+
+model Favorite {
+  id          String       @id @default(cuid())
+  userId      String
+  type        FavoriteType
+  pdfId       String?
+  questionId  String?
+  flashcardId String?
+  createdAt   DateTime     @default(now())
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pdf         PdfResource? @relation(fields: [pdfId], references: [id], onDelete: Cascade)
+  question    Question?    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  flashcard   Flashcard?   @relation(fields: [flashcardId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, pdfId])
+  @@unique([userId, questionId])
+  @@unique([userId, flashcardId])
+}
+
+model SavedQuestion {
+  id         String            @id @default(cuid())
+  userId     String
+  questionId String
+  type       SavedQuestionType
+  createdAt  DateTime          @default(now())
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question   Question          @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId, type])
+  @@index([userId, type])
+}
+
+model Flashcard {
+  id        String        @id @default(cuid())
+  title     String
+  front     String
+  back      String
+  category  String
+  status    ContentStatus @default(PUBLISHED)
+  examId    String?
+  topicId   String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  exam      Exam?         @relation(fields: [examId], references: [id], onDelete: SetNull)
+  topic     Topic?        @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  favorites Favorite[]
+
+  @@index([category])
+}
+
+model Badge {
+  id             String      @id @default(cuid())
+  name           String
+  slug           String      @unique
+  description    String
+  icon           String
+  conditionType  String
+  conditionValue Int
+  userBadges     UserBadge[]
+}
+
+model UserBadge {
+  id       String   @id @default(cuid())
+  userId   String
+  badgeId  String
+  earnedAt DateTime @default(now())
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge    Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, badgeId])
+}
+
+model DailyQuestion {
+  id            String                @id @default(cuid())
+  examId        String
+  questionText  String
+  latex         String?
+  optionA       String
+  optionB       String
+  optionC       String
+  optionD       String
+  optionE       String
+  correctOption String
+  videoUrl      String?
+  publishedFor  DateTime              @unique
+  isActive      Boolean               @default(true)
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  exam          Exam                  @relation(fields: [examId], references: [id], onDelete: Cascade)
+  answers       DailyQuestionAnswer[]
+}
+
+model DailyQuestionAnswer {
+  id              String        @id @default(cuid())
+  userId          String
+  dailyQuestionId String
+  selectedOption  String
+  isCorrect       Boolean
+  createdAt       DateTime      @default(now())
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dailyQuestion   DailyQuestion @relation(fields: [dailyQuestionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, dailyQuestionId])
+}
+
+model MockExam {
+  id             String   @id @default(cuid())
+  userId         String
+  examId         String
+  title          String
+  mathematicsNet Float    @default(0)
+  turkishNet     Float    @default(0)
+  socialNet      Float    @default(0)
+  scienceNet     Float    @default(0)
+  totalNet       Float    @default(0)
+  createdAt      DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exam           Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model NetRecord {
+  id        String   @id @default(cuid())
+  userId    String
+  examId    String
+  section   String
+  correct   Int
+  wrong     Int
+  blank     Int
+  net       Float
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exam      Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model Video {
+  id          String       @id @default(cuid())
+  title       String
+  url         String
+  description String?
+  pdfId       String?
+  questionId  String?
+  viewCount   Int          @default(0)
+  createdAt   DateTime     @default(now())
+  pdf         PdfResource? @relation(fields: [pdfId], references: [id], onDelete: Cascade)
+  question    Question?    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  views       VideoView[]
+
+  @@index([pdfId])
+  @@index([questionId])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  type      NotificationType @default(INFO)
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model ActivityLog {
+  id          String       @id @default(cuid())
+  userId      String
+  type        ActivityType
+  entityType  String
+  entityId    String?
+  description String?
+  createdAt   DateTime     @default(now())
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model PdfView {
+  id              String      @id @default(cuid())
+  userId          String
+  pdfId           String
+  durationSeconds Int         @default(0)
+  openedAt        DateTime    @default(now())
+  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pdf             PdfResource @relation(fields: [pdfId], references: [id], onDelete: Cascade)
+
+  @@index([pdfId, openedAt])
+  @@index([userId, openedAt])
+}
+
+model VideoView {
+  id              String   @id @default(cuid())
+  userId          String
+  videoId         String
+  durationSeconds Int      @default(0)
+  watchedAt       DateTime @default(now())
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video           Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@index([videoId, watchedAt])
+}
+
+model StreakDay {
+  id                String   @id @default(cuid())
+  userId            String
+  date              DateTime
+  qualifyingActions Int      @default(1)
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+}
+
+model UserTopicStat {
+  id           String   @id @default(cuid())
+  userId       String
+  topicId      String
+  solvedCount  Int      @default(0)
+  correctCount Int      @default(0)
+  wrongCount   Int      @default(0)
+  successRate  Float    @default(0)
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic        Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, topicId])
+}
+
+model UserPdfProgress {
+  id                 String      @id @default(cuid())
+  userId             String
+  pdfId              String
+  currentQuestion    Int         @default(1)
+  completedQuestions Int         @default(0)
+  correctAnswers     Int         @default(0)
+  wrongAnswers       Int         @default(0)
+  isCompleted        Boolean     @default(false)
+  startedAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+  user               User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pdf                PdfResource @relation(fields: [pdfId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, pdfId])
+}
+
+model PdfLearningOutcome {
+  pdfId             String
+  learningOutcomeId String
+  pdf               PdfResource     @relation(fields: [pdfId], references: [id], onDelete: Cascade)
+  learningOutcome   LearningOutcome @relation(fields: [learningOutcomeId], references: [id], onDelete: Cascade)
+
+  @@id([pdfId, learningOutcomeId])
+}
+
+model QuestionLearningOutcome {
+  questionId        String
+  learningOutcomeId String
+  question          Question        @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  learningOutcome   LearningOutcome @relation(fields: [learningOutcomeId], references: [id], onDelete: Cascade)
+
+  @@id([questionId, learningOutcomeId])
+}

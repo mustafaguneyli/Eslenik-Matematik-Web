@@ -1,0 +1,20 @@
+<svg width="720" height="960" viewBox="0 0 720 960" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="960" rx="42" fill="#F2FBFA"/>
+  <rect x="36" y="36" width="648" height="888" rx="36" fill="url(#paint0_linear_5_2)"/>
+  <rect x="88" y="468" width="220" height="220" rx="34" fill="rgba(255,255,255,0.14)"/>
+  <rect x="412" y="524" width="190" height="164" rx="30" fill="rgba(255,255,255,0.18)"/>
+  <text x="148" y="600" fill="#ffffff" font-size="72" font-weight="700" font-family="Arial, sans-serif">12</text>
+  <text x="468" y="622" fill="#ffffff" font-size="72" font-weight="700" font-family="Arial, sans-serif">60</text>
+  <text x="74" y="132" fill="#0B312E" font-size="34" font-family="Arial, sans-serif">MathFlow</text>
+  <text x="74" y="228" fill="#ffffff" font-size="62" font-weight="700" font-family="Arial, sans-serif">LGS Çarpanlar</text>
+  <text x="74" y="300" fill="#ffffff" font-size="62" font-weight="700" font-family="Arial, sans-serif">ve Katlar</text>
+  <text x="74" y="380" fill="#DEF8F3" font-size="28" font-family="Arial, sans-serif">Kısa sürede tamamlanan, mobil uyumlu soru seti</text>
+  <rect x="74" y="732" width="204" height="70" rx="20" fill="#E5FFFB"/>
+  <text x="122" y="776" fill="#0E6D63" font-size="28" font-weight="700" font-family="Arial, sans-serif">Kolay</text>
+  <defs>
+    <linearGradient id="paint0_linear_5_2" x1="80" y1="58" x2="632" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18B8A7"/>
+      <stop offset="1" stop-color="#0F7E73"/>
+    </linearGradient>
+  </defs>
+</svg>

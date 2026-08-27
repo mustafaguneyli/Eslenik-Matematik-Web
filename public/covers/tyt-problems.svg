@@ -1,0 +1,22 @@
+<svg width="720" height="960" viewBox="0 0 720 960" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="960" rx="42" fill="#F4F8FF"/>
+  <rect x="36" y="36" width="648" height="888" rx="36" fill="url(#paint0_linear_1_2)"/>
+  <circle cx="588" cy="140" r="88" fill="#B7CBFF" fill-opacity="0.55"/>
+  <circle cx="130" cy="820" r="140" fill="#0FB8A4" fill-opacity="0.16"/>
+  <path d="M138 660C214 520 282 416 418 320C482 275 560 247 642 220" stroke="#0E43C8" stroke-width="22" stroke-linecap="round"/>
+  <path d="M108 726C222 706 310 686 394 642C474 600 536 536 594 454" stroke="#11B8A6" stroke-width="18" stroke-linecap="round" stroke-dasharray="20 20"/>
+  <text x="74" y="132" fill="#0E1E38" font-size="34" font-family="Arial, sans-serif">MathFlow</text>
+  <text x="74" y="228" fill="white" font-size="64" font-weight="700" font-family="Arial, sans-serif">TYT Matematik</text>
+  <text x="74" y="304" fill="white" font-size="64" font-weight="700" font-family="Arial, sans-serif">Problemler 01</text>
+  <text x="74" y="386" fill="#E5EEFF" font-size="28" font-family="Arial, sans-serif">Yeni nesil problem seçkisi, soru modu ve video çözümler</text>
+  <rect x="74" y="468" width="204" height="70" rx="20" fill="#E5EEFF"/>
+  <text x="112" y="512" fill="#1143C6" font-size="28" font-weight="700" font-family="Arial, sans-serif">40 Soru</text>
+  <rect x="294" y="468" width="164" height="70" rx="20" fill="#163A95"/>
+  <text x="336" y="512" fill="white" font-size="28" font-weight="700" font-family="Arial, sans-serif">Orta</text>
+  <defs>
+    <linearGradient id="paint0_linear_1_2" x1="74" y1="48" x2="650" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D67FF"/>
+      <stop offset="1" stop-color="#0E43C8"/>
+    </linearGradient>
+  </defs>
+</svg>
