@@ -31,7 +31,7 @@ export default async function ProgressPage() {
       title="İlerleme ve Analiz"
       description="Net değişimini, konu başarılarını ve tekrar önceliklerini sade bir çalışma panelinde takip et."
     >
-      <section className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
+      <section className="grid w-full gap-6 lg:grid-cols-2 2xl:grid-cols-[0.95fr_1.05fr]">
         <StreakSummaryCard
           currentStreak={user.profile?.streakCurrent ?? 0}
           bestStreak={user.profile?.streakBest ?? 0}
@@ -53,7 +53,7 @@ export default async function ProgressPage() {
         />
       </section>
 
-      <section className="grid gap-6 xl:grid-cols-2">
+      <section className="grid w-full gap-6 lg:grid-cols-2">
         <Card className="space-y-4">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -89,7 +89,7 @@ export default async function ProgressPage() {
         </Card>
       </section>
 
-      <section className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+      <section className="grid w-full gap-6 lg:grid-cols-2 2xl:grid-cols-[1.1fr_0.9fr]">
         <Card className="space-y-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">Denemeler</p>

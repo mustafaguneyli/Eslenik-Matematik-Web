@@ -45,7 +45,7 @@ export default async function PdfDetailPage({
         </>
       }
     >
-      <section className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
+      <section className="grid w-full gap-6 lg:grid-cols-2 2xl:grid-cols-[1.05fr_0.95fr]">
         <Card className="space-y-5">
           <div className="relative overflow-hidden rounded-[28px]">
             <Image
@@ -146,7 +146,7 @@ export default async function PdfDetailPage({
         </Card>
       </section>
 
-      <section className="grid gap-6 xl:grid-cols-[1fr_1fr]">
+      <section className="grid w-full gap-6 lg:grid-cols-2">
         <Card className="space-y-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">Soru Akışı</p>

@@ -3,7 +3,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "secondary" | "ghost" | "danger";
+  variant?: "primary" | "secondary" | "ghost" | "danger" | "accent";
   size?: "sm" | "md" | "lg";
   asChild?: boolean;
 };
@@ -17,16 +17,19 @@ export function Button({
   ...props
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-2xl font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60",
-    "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#d8e6ff]",
+    "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition duration-200 disabled:cursor-not-allowed disabled:opacity-60",
+    "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[rgba(37,99,235,0.16)]",
     variant === "primary" &&
-      "bg-[var(--primary)] text-white shadow-[0_12px_28px_rgba(37,99,235,0.22)] hover:-translate-y-0.5 hover:bg-[#1d4ed8]",
-    variant === "secondary" && "bg-[var(--primary-soft)] text-[var(--primary)] hover:bg-[#dce7ff]",
-    variant === "ghost" && "bg-white text-[var(--foreground)] ring-1 ring-[var(--border)] hover:bg-[var(--surface)]",
+      "bg-[var(--primary)] text-white shadow-[0_1px_2px_rgba(9,9,11,0.12)] hover:bg-[#27272a]",
+    variant === "accent" &&
+      "bg-gradient-to-r from-[#1d4ed8] to-[#2563eb] text-white shadow-[0_8px_24px_rgba(37,99,235,0.28)] hover:brightness-105",
+    variant === "secondary" && "bg-[var(--primary-soft)] text-[var(--foreground)] hover:bg-[#e4e4e7]",
+    variant === "ghost" &&
+      "bg-white/80 text-[var(--foreground)] shadow-[0_1px_2px_rgba(9,9,11,0.04)] ring-1 ring-[var(--border)] hover:bg-[#f4f4f5]",
     variant === "danger" && "bg-[var(--danger)] text-white hover:bg-[#b91c1c]",
-    size === "sm" && "h-10 px-4 text-sm",
-    size === "md" && "h-11 px-5 text-sm",
-    size === "lg" && "h-[52px] px-6 text-base",
+    size === "sm" && "h-9 px-3.5 text-sm",
+    size === "md" && "h-10 px-4 text-sm",
+    size === "lg" && "h-12 px-6 text-[15px]",
     className,
   );
 

@@ -16,7 +16,7 @@ export default async function WrongQuestionsPage() {
       title="Yanlış Sorularım"
       description="Yanlış yaptığın sorular otomatik arşivlenir; istediğin zaman tekrar çözebilirsin."
     >
-      <div className="grid gap-6">
+      <div className="grid w-full gap-6 md:grid-cols-2 xl:grid-cols-3">
         {data.wrongQuestions.map((item) => (
           <Card key={item.id} className="space-y-4">
             <div>

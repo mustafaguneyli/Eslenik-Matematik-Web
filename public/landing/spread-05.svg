@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1550 1000" fill="none">
+  <rect width="1550" height="1000" fill="#f7f1e6"/>
+  <rect x="775" y="0" width="1" height="1000" fill="rgba(28,25,23,0.08)"/>
+  <rect x="60" y="80" width="320" height="240" rx="4" fill="#fff" stroke="rgba(28,25,23,0.12)" stroke-width="2"/>
+  <rect x="72" y="92" width="296" height="216" fill="#6d28d9" opacity="0.2"/>
+  <text x="90" y="380" fill="#57534e" font-family="Georgia,serif" font-size="22" letter-spacing="4">LGS · TYT · AYT</text>
+  <circle cx="340" cy="860" r="42" stroke="#b91c1c" stroke-width="3" fill="rgba(254,242,242,0.5)"/>
+  <text x="314" y="868" fill="#b91c1c" font-family="sans-serif" font-size="18" font-weight="700">AYT</text>
+  <rect x="820" y="60" width="690" height="620" rx="4" fill="#6d28d9" opacity="0.1"/>
+  <rect x="840" y="80" width="650" height="580" rx="2" fill="url(#g5)"/>
+  <text x="870" y="780" fill="#1c1917" font-family="Georgia,serif" font-size="52" font-weight="600">Doru s1nav</text>
+  <text x="870" y="850" fill="#1c1917" font-family="Georgia,serif" font-size="52" font-weight="600">ak1_1</text>
+  <text x="870" y="920" fill="#57534e" font-family="sans-serif" font-size="24">Her s1nav kendi konu ve PDF setiyle gelir</text>
+  <defs>
+    <linearGradient id="g5" x1="840" y1="80" x2="1490" y2="660" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+  </defs>
+</svg>

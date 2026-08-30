@@ -19,7 +19,7 @@ export default async function MockExamsPage() {
       title="Deneme Takibi"
       description="Yaptığın denemeleri kaydet, toplam netini zaman içinde takip et."
     >
-      <section className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
+      <section className="grid w-full gap-6 lg:grid-cols-2 2xl:grid-cols-[0.9fr_1.1fr]">
         <Card className="space-y-4">
           <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">Yeni Deneme</h2>
           <form action={saveMockExamAction} className="grid gap-4">

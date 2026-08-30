@@ -14,7 +14,7 @@ export default async function OnboardingPage() {
       title="Hangi sınava hazırlanıyorsun?"
       description="Bu tercih dashboard önerilerini, günlük soruyu ve soru akışını kişiselleştirir."
     >
-      <Card className="max-w-2xl space-y-4">
+      <Card className="w-full max-w-2xl space-y-4">
         <form action={updateExamPreferenceAction} className="space-y-4">
           <Select name="examType" defaultValue={user.profile?.examType ?? "TYT"}>
             <option value="LGS">LGS</option>

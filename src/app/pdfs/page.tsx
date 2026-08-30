@@ -33,7 +33,7 @@ export default async function PdfListPage() {
         </div>
       </Card>
 
-      <div className="grid gap-6">
+      <div className="grid w-full gap-6 xl:grid-cols-2">
         {pdfs.length ? (
           pdfs.map((pdf) => (
             <StudyResourceCard
@@ -58,7 +58,7 @@ export default async function PdfListPage() {
             />
           ))
         ) : (
-          <Card>
+          <Card className="xl:col-span-2">
             <p className="text-sm leading-7 text-[var(--muted)]">Henüz yayınlanmış bir PDF bulunmuyor.</p>
           </Card>
         )}

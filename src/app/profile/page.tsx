@@ -17,7 +17,7 @@ export default async function ProfilePage() {
       title="Profil"
       description="Rumuzun, sınav tipin, çalışma serin ve rozetlerin tek sayfada toplu dursun."
     >
-      <section className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
+      <section className="grid w-full gap-6 lg:grid-cols-2 2xl:grid-cols-[0.8fr_1.2fr]">
         <Card className="space-y-5">
           <div className="flex h-20 w-20 items-center justify-center rounded-[30px] bg-[var(--primary-soft)] text-3xl font-bold text-[var(--primary)]">
             {user.profile?.displayName?.[0] ?? user.profile?.username?.[0] ?? "M"}
@@ -73,7 +73,7 @@ export default async function ProfilePage() {
             <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">Kazandığın başarı işaretleri</h2>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {data.badges.length ? (
               data.badges.map((badge) => (
                 <div key={badge.id} className="rounded-[28px] border border-[var(--border)] bg-white p-5">

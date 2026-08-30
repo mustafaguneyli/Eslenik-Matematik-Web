@@ -27,7 +27,7 @@ export function FlashcardGrid({ cards }: { cards: Flashcard[] }) {
   };
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+    <div className="grid w-full gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
       {cards.map((card) => {
         const isFlipped = !!flipped[card.id];
         const isFavorite = !!favorites[card.id];

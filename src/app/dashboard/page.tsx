@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Trophy, TimerReset, TrendingUp } from "lucide-react";
+import { BarChart3, Flame, Target, TimerReset, TrendingUp, Trophy, Video } from "lucide-react";
 
 import { StudyResourceCard } from "@/components/study/resource-card";
 import { TopicProgressBoard } from "@/components/study/topic-progress-board";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ProgressBar } from "@/components/ui/progress";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { StatTile } from "@/components/ui/stat-tile";
 import { requireUser } from "@/lib/auth";
 import { DIFFICULTY_COLORS, DIFFICULTY_LABELS } from "@/lib/constants";
 import { getDashboardData } from "@/lib/queries";
@@ -27,50 +28,66 @@ export default async function DashboardPage() {
       title="Bugünkü hedefini tamamlamaya hazır mısın?"
       description="Son kaldığın PDF, önerilen testler, eksik konular ve haftalık performansın tek çalışma akışında."
       actions={
-        <div className="space-y-4 text-white">
-          <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-white/58">Bugünkü Tempo</p>
-            <p className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold">
-              {solvedToday} / {target} soru
-            </p>
-            <p className="mt-2 text-sm leading-7 text-white/76">
-              Kısa bir tekrar turu günlük hedefi ve seri zincirini birlikte destekler.
-            </p>
-          </div>
+        <div className="relative overflow-hidden rounded-[24px] border border-white/70 bg-gradient-to-br from-zinc-900 via-zinc-900 to-[#1e3a8a] p-6 text-white shadow-[var(--shadow-glow)]">
+          <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-blue-400/20 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-10 left-8 h-28 w-28 rounded-full bg-indigo-300/10 blur-3xl" />
 
-          <div className="h-3 rounded-full bg-white/12">
-            <div className="h-full rounded-full bg-white" style={{ width: `${dailyProgress}%` }} />
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-[22px] border border-white/10 bg-white/8 p-4">
-              <p className="text-xs uppercase tracking-[0.18em] text-white/56">Seri</p>
-              <p className="mt-2 text-lg font-semibold">{user.profile?.streakCurrent ?? 0} gün</p>
+          <div className="relative space-y-5">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Bugünkü tempo</p>
+              <p className="mt-3 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
+                {solvedToday}
+                <span className="text-2xl text-white/55"> / {target}</span>
+              </p>
+              <p className="mt-2 text-sm leading-7 text-white/72">Günlük hedefe kalan sorular için kısa bir tur yeter.</p>
             </div>
-            <div className="rounded-[22px] border border-white/10 bg-white/8 p-4">
-              <p className="text-xs uppercase tracking-[0.18em] text-white/56">Seçili Alan</p>
-              <p className="mt-2 text-lg font-semibold">{examType}</p>
-            </div>
-          </div>
 
-          <div className="flex flex-wrap gap-3">
-            <Link href="/daily-question">
-              <Button variant="secondary" size="sm">
-                Günün Sorusu
-              </Button>
-            </Link>
-            <Link href="/progress">
-              <Button variant="ghost" size="sm">
-                İlerlemeyi Gör
-              </Button>
-            </Link>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs text-white/60">
+                <span>İlerleme</span>
+                <span>%{Math.round(dailyProgress)}</span>
+              </div>
+              <div className="h-2 overflow-hidden rounded-full bg-white/15">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-blue-300 to-white transition-all duration-500"
+                  style={{ width: `${dailyProgress}%` }}
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/10 backdrop-blur-sm">
+                <p className="text-xs text-white/60">Seri</p>
+                <p className="mt-2 flex items-center gap-2 text-lg font-semibold">
+                  <Flame className="h-4 w-4 text-amber-300" />
+                  {user.profile?.streakCurrent ?? 0} gün
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white/10 p-4 ring-1 ring-white/10 backdrop-blur-sm">
+                <p className="text-xs text-white/60">Seçili alan</p>
+                <p className="mt-2 text-lg font-semibold">{examType}</p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <Link href="/daily-question">
+                <Button variant="ghost" size="sm" className="border-white/15 bg-white/10 text-white hover:bg-white/20">
+                  Günün sorusu
+                </Button>
+              </Link>
+              <Link href="/progress">
+                <Button variant="ghost" size="sm" className="border-white/15 bg-white/10 text-white hover:bg-white/20">
+                  İlerlemeyi gör
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       }
     >
-      <section className="grid gap-6 xl:grid-cols-[1.25fr_0.75fr]">
-        <Card className="space-y-6">
-          <SectionHeading title="Çalışmaya Devam Et" description="Kaldığın noktaya tek tıkla geri dön." />
+      <section className="grid w-full gap-6 lg:grid-cols-2 2xl:grid-cols-[1.25fr_0.75fr]">
+        <Card variant="feature" className="space-y-6">
+          <SectionHeading eyebrow="Devam" title="Çalışmaya Devam Et" description="Kaldığın noktaya tek tıkla geri dön." />
           {data.pdfProgress ? (
             <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr]">
               <div className="space-y-4">
@@ -88,7 +105,7 @@ export default async function DashboardPage() {
                 />
                 <div className="flex flex-wrap gap-3">
                   <Link href={`/question-mode/${data.pdfProgress.pdf.slug}`}>
-                    <Button>Devam Et</Button>
+                    <Button variant="accent">Devam Et</Button>
                   </Link>
                   <Link href={`/pdfs/${data.pdfProgress.pdf.slug}/viewer`}>
                     <Button variant="secondary">PDF&apos;yi Aç</Button>
@@ -111,30 +128,18 @@ export default async function DashboardPage() {
           )}
         </Card>
 
-        <Card className="space-y-4">
-          <SectionHeading title="Haftalık Performans" description="Son 7 gün özeti" />
+        <Card variant="elevated" className="space-y-4">
+          <SectionHeading eyebrow="Analiz" title="Haftalık Performans" description="Son 7 gün özeti" />
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-3xl bg-[var(--surface)] p-4">
-              <p className="text-xs text-[var(--muted)]">Çözülen Soru</p>
-              <p className="mt-2 text-2xl font-bold text-[var(--foreground)]">{data.weekly.solved}</p>
-            </div>
-            <div className="rounded-3xl bg-[var(--surface)] p-4">
-              <p className="text-xs text-[var(--muted)]">Başarı Oranı</p>
-              <p className="mt-2 text-2xl font-bold text-[var(--foreground)]">%{Math.round(data.weekly.successRate)}</p>
-            </div>
-            <div className="rounded-3xl bg-[var(--surface)] p-4">
-              <p className="text-xs text-[var(--muted)]">İzlenen Video</p>
-              <p className="mt-2 text-2xl font-bold text-[var(--foreground)]">{data.weekly.videoViews}</p>
-            </div>
-            <div className="rounded-3xl bg-[var(--surface)] p-4">
-              <p className="text-xs text-[var(--muted)]">Çalışılan Dakika</p>
-              <p className="mt-2 text-2xl font-bold text-[var(--foreground)]">{data.weekly.minutes}</p>
-            </div>
+            <StatTile label="Çözülen Soru" value={String(data.weekly.solved)} icon={Target} tone="blue" />
+            <StatTile label="Başarı Oranı" value={`%${Math.round(data.weekly.successRate)}`} icon={BarChart3} tone="violet" />
+            <StatTile label="İzlenen Video" value={String(data.weekly.videoViews)} icon={Video} tone="amber" />
+            <StatTile label="Çalışılan Dakika" value={String(data.weekly.minutes)} icon={TimerReset} tone="emerald" />
           </div>
         </Card>
       </section>
 
-      <section className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+      <section className="grid w-full gap-6 lg:grid-cols-2 2xl:grid-cols-[1.1fr_0.9fr]">
         <TopicProgressBoard
           title="Geliştirmen gereken konular"
           description="Düşük başarı oranındaki başlıkları burada öncelik sırasıyla gör."
@@ -189,7 +194,7 @@ export default async function DashboardPage() {
       </section>
 
       <section className="grid gap-6">
-        <div className="grid gap-6 xl:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-2 2xl:grid-cols-3">
           {data.recommendedPdfs.slice(0, 2).map((pdf) => (
             <StudyResourceCard
               key={pdf.id}
@@ -211,7 +216,7 @@ export default async function DashboardPage() {
 
         <Card className="space-y-4">
           <SectionHeading title="Son Eklenen PDF'ler" description="En yeni içeriklerden seçmeler" />
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
             {data.recentPdfs.map((pdf) => (
               <div key={pdf.id} className="rounded-3xl border border-[var(--border)] bg-white p-4">
                 <div className="flex items-start justify-between gap-4">
@@ -239,7 +244,7 @@ export default async function DashboardPage() {
         </Card>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-3">
+      <section className="grid w-full gap-6 md:grid-cols-2 2xl:grid-cols-3">
         {[
           { label: "Günün Derece Sorusu", value: "Şimdi çöz", icon: Trophy, href: "/daily-question" },
           { label: "İlerleme Paneli", value: "Grafikleri gör", icon: TrendingUp, href: "/progress" },
@@ -249,12 +254,12 @@ export default async function DashboardPage() {
 
           return (
             <Link href={item.href} key={item.label}>
-              <Card className="flex h-full items-center justify-between gap-4 transition hover:-translate-y-1">
+              <Card interactive className="flex h-full items-center justify-between gap-4">
                 <div>
                   <p className="text-sm text-[var(--muted)]">{item.label}</p>
                   <p className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">{item.value}</p>
                 </div>
-                <div className="flex h-14 w-14 items-center justify-center rounded-3xl bg-[var(--primary-soft)] text-[var(--primary)]">
+                <div className="flex h-14 w-14 items-center justify-center rounded-[22px] bg-gradient-to-br from-[var(--accent-soft)] to-white text-[var(--accent)] ring-1 ring-blue-500/10">
                   <Icon className="h-6 w-6" />
                 </div>
               </Card>

@@ -55,10 +55,11 @@ export function StudyResourceCard({
   return (
     <Card
       className={cn(
-        "overflow-hidden p-0",
+        "card-interactive overflow-hidden p-0",
         isHorizontal ? "grid gap-0 lg:grid-cols-[248px_1fr]" : "h-full",
         className,
       )}
+      variant="elevated"
     >
       <div className={cn("relative overflow-hidden", isHorizontal ? "min-h-[248px]" : "min-h-[220px]")}>
         {coverImage ? (
@@ -66,7 +67,7 @@ export function StudyResourceCard({
         ) : null}
         <div
           className={cn(
-            "absolute inset-0 bg-gradient-to-br from-[#1f4fc2] via-[#2563eb] to-[#0f9f8f]",
+            "absolute inset-0 bg-gradient-to-br from-zinc-800 via-zinc-700 to-zinc-900",
             coverImage ? "mix-blend-multiply opacity-75" : "",
           )}
         />

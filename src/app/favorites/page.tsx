@@ -16,7 +16,7 @@ export default async function FavoritesPage() {
       title="Favorilerim"
       description="PDF, soru ve formül kartı favorilerini tek listede tut."
     >
-      <div className="grid gap-6">
+      <div className="grid w-full gap-6 md:grid-cols-2 xl:grid-cols-3">
         {favorites.map((favorite) => (
           <Card key={favorite.id} className="space-y-3">
             {favorite.pdf ? (

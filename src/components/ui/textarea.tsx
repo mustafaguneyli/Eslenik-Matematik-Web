@@ -6,7 +6,7 @@ export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<H
   return (
     <textarea
       className={cn(
-        "min-h-[120px] w-full rounded-2xl border border-[var(--border)] bg-white px-4 py-3 text-sm text-[var(--foreground)] shadow-[inset_0_1px_2px_rgba(15,23,42,0.02)] outline-none transition placeholder:text-slate-400 focus:border-[#8db0ff] focus:ring-4 focus:ring-[#d8e6ff]",
+        "min-h-[120px] w-full rounded-xl border border-[var(--border)] bg-white px-4 py-3 text-sm text-[var(--foreground)] shadow-[0_1px_2px_rgba(9,9,11,0.03)] outline-none transition placeholder:text-zinc-400 focus:border-[rgba(37,99,235,0.45)] focus:ring-4 focus:ring-[rgba(37,99,235,0.12)]",
         className,
       )}
       {...props}

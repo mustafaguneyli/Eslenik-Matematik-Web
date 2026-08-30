@@ -67,7 +67,7 @@ export default async function QuestionBankPage({
         </form>
       </Card>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid w-full gap-6 md:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3">
         {pdfs.length ? (
           pdfs.map((pdf) => (
             <StudyResourceCard
@@ -91,7 +91,7 @@ export default async function QuestionBankPage({
             />
           ))
         ) : (
-          <Card className="xl:col-span-2">
+          <Card className="md:col-span-2 xl:col-span-2 2xl:col-span-3">
             <p className="text-sm leading-7 text-[var(--muted)]">
               Bu filtrelerle eşleşen içerik bulunamadı. Aramayı biraz genişletmeyi deneyebilirsin.
             </p>

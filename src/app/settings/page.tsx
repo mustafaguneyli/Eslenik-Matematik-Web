@@ -16,7 +16,7 @@ export default async function SettingsPage() {
       title="Ayarlar"
       description="Profil bilgilerini, hedefini ve sınav tipini güncelle."
     >
-      <Card className="max-w-3xl space-y-4">
+      <Card className="w-full max-w-3xl space-y-4">
         <form action={updateProfileAction} className="space-y-4">
           <Input name="displayName" defaultValue={user.profile?.displayName ?? ""} placeholder="Adın" />
           <Input name="classLevel" defaultValue={user.profile?.classLevel ?? ""} placeholder="Sınıf" />

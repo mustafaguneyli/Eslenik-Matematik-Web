@@ -17,7 +17,7 @@ export default async function NetCalculatorPage() {
       title="Net Hesaplayıcı"
       description="Doğru, yanlış ve boş sayılarını gir; netini kaydedip ilerleme paneline taşı."
     >
-      <Card className="max-w-2xl space-y-4">
+      <Card className="w-full max-w-2xl space-y-4">
         <form action={saveNetRecordAction} className="grid gap-4 md:grid-cols-2">
           <Select name="examId" defaultValue={exams.find((exam) => exam.type === (user.profile?.examType ?? "TYT"))?.id}>
             {exams.map((exam) => (
