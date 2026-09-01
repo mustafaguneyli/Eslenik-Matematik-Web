@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BarChart3, Flame, Target, TimerReset, TrendingUp, Trophy, Video } from "lucide-react";
+import { BarChart3, Flame, Layers3, Target, TimerReset, Trophy, Video } from "lucide-react";
 
 import { StudyResourceCard } from "@/components/study/resource-card";
 import { TopicProgressBoard } from "@/components/study/topic-progress-board";
@@ -25,9 +25,54 @@ export default async function DashboardPage() {
   return (
     <StudentShell
       user={user}
+      variant="compact"
+      eyebrow="Ana Sayfa"
       title="Bugünkü hedefini tamamlamaya hazır mısın?"
       description="Son kaldığın PDF, önerilen testler, eksik konular ve haftalık performansın tek çalışma akışında."
-      actions={
+    >
+      <section className="grid w-full gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,34%)]">
+        <Card variant="feature" className="space-y-6">
+          <SectionHeading eyebrow="Devam" title="Çalışmaya Devam Et" description="Kaldığın noktaya tek tıkla geri dön." />
+          {data.pdfProgress ? (
+            <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr]">
+              <div className="space-y-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">
+                  {data.pdfProgress.pdf.subject.name}
+                </p>
+                <h3 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[var(--foreground)]">
+                  {data.pdfProgress.pdf.title}
+                </h3>
+                <p className="text-sm text-[var(--muted)]">
+                  {data.pdfProgress.completedQuestions} / {data.pdfProgress.pdf.questionCount} soru tamamlandı
+                </p>
+                <ProgressBar
+                  value={(data.pdfProgress.completedQuestions / Math.max(1, data.pdfProgress.pdf.questionCount)) * 100}
+                />
+                <div className="flex flex-wrap gap-3">
+                  <Link href={`/pdfs/${data.pdfProgress.pdf.slug}/viewer`}>
+                    <Button variant="accent">Devam Et</Button>
+                  </Link>
+                  <Link href={`/pdfs/${data.pdfProgress.pdf.slug}`}>
+                    <Button variant="secondary">Detaya Git</Button>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="rounded-[28px] bg-[var(--surface)] p-5">
+                <p className="text-sm text-[var(--muted)]">Son çalışma özeti</p>
+                <p className="mt-3 text-lg font-semibold text-[var(--foreground)]">{data.pdfProgress.pdf.topic.name}</p>
+                <p className="mt-2 text-sm text-[var(--muted)]">
+                  {data.pdfProgress.correctAnswers} doğru · {data.pdfProgress.wrongAnswers} yanlış
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-[28px] border border-dashed border-[var(--border)] bg-[var(--surface)] p-6 text-sm text-[var(--muted)]">
+              Henüz bir soru setine başlanmadı. Konu seçip ilk sorularını çözerek akışı başlatabilirsin.
+            </div>
+          )}
+        </Card>
+
         <div className="relative overflow-hidden rounded-[24px] border border-white/70 bg-gradient-to-br from-zinc-900 via-zinc-900 to-[#1e3a8a] p-6 text-white shadow-[var(--shadow-glow)]">
           <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-blue-400/20 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-10 left-8 h-28 w-28 rounded-full bg-indigo-300/10 blur-3xl" />
@@ -70,74 +115,30 @@ export default async function DashboardPage() {
             </div>
 
             <div className="flex flex-wrap gap-3">
+              <Link href="/pdfs">
+                <Button variant="ghost" size="sm" className="border-white/15 bg-white/10 text-white hover:bg-white/20">
+                  Kaynaklara git
+                </Button>
+              </Link>
               <Link href="/daily-question">
                 <Button variant="ghost" size="sm" className="border-white/15 bg-white/10 text-white hover:bg-white/20">
                   Günün sorusu
                 </Button>
               </Link>
-              <Link href="/progress">
-                <Button variant="ghost" size="sm" className="border-white/15 bg-white/10 text-white hover:bg-white/20">
-                  İlerlemeyi gör
-                </Button>
-              </Link>
             </div>
           </div>
         </div>
-      }
-    >
-      <section className="grid w-full gap-6 lg:grid-cols-2 2xl:grid-cols-[1.25fr_0.75fr]">
-        <Card variant="feature" className="space-y-6">
-          <SectionHeading eyebrow="Devam" title="Çalışmaya Devam Et" description="Kaldığın noktaya tek tıkla geri dön." />
-          {data.pdfProgress ? (
-            <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr]">
-              <div className="space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">
-                  {data.pdfProgress.pdf.subject.name}
-                </p>
-                <h3 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[var(--foreground)]">
-                  {data.pdfProgress.pdf.title}
-                </h3>
-                <p className="text-sm text-[var(--muted)]">
-                  {data.pdfProgress.completedQuestions} / {data.pdfProgress.pdf.questionCount} soru tamamlandı
-                </p>
-                <ProgressBar
-                  value={(data.pdfProgress.completedQuestions / Math.max(1, data.pdfProgress.pdf.questionCount)) * 100}
-                />
-                <div className="flex flex-wrap gap-3">
-                  <Link href={`/question-mode/${data.pdfProgress.pdf.slug}`}>
-                    <Button variant="accent">Devam Et</Button>
-                  </Link>
-                  <Link href={`/pdfs/${data.pdfProgress.pdf.slug}/viewer`}>
-                    <Button variant="secondary">PDF&apos;yi Aç</Button>
-                  </Link>
-                </div>
-              </div>
-
-              <div className="rounded-[28px] bg-[var(--surface)] p-5">
-                <p className="text-sm text-[var(--muted)]">Son çalışma özeti</p>
-                <p className="mt-3 text-lg font-semibold text-[var(--foreground)]">{data.pdfProgress.pdf.topic.name}</p>
-                <p className="mt-2 text-sm text-[var(--muted)]">
-                  {data.pdfProgress.correctAnswers} doğru · {data.pdfProgress.wrongAnswers} yanlış
-                </p>
-              </div>
-            </div>
-          ) : (
-            <div className="rounded-[28px] border border-dashed border-[var(--border)] bg-[var(--surface)] p-6 text-sm text-[var(--muted)]">
-              Henüz bir soru setine başlanmadı. Konu seçip ilk sorularını çözerek akışı başlatabilirsin.
-            </div>
-          )}
-        </Card>
-
-        <Card variant="elevated" className="space-y-4">
-          <SectionHeading eyebrow="Analiz" title="Haftalık Performans" description="Son 7 gün özeti" />
-          <div className="grid gap-3 sm:grid-cols-2">
-            <StatTile label="Çözülen Soru" value={String(data.weekly.solved)} icon={Target} tone="blue" />
-            <StatTile label="Başarı Oranı" value={`%${Math.round(data.weekly.successRate)}`} icon={BarChart3} tone="violet" />
-            <StatTile label="İzlenen Video" value={String(data.weekly.videoViews)} icon={Video} tone="amber" />
-            <StatTile label="Çalışılan Dakika" value={String(data.weekly.minutes)} icon={TimerReset} tone="emerald" />
-          </div>
-        </Card>
       </section>
+
+      <Card variant="elevated" className="space-y-4">
+        <SectionHeading eyebrow="Analiz" title="Haftalık Performans" description="Son 7 gün özeti" />
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <StatTile label="Çözülen Soru" value={String(data.weekly.solved)} icon={Target} tone="blue" />
+          <StatTile label="Başarı Oranı" value={`%${Math.round(data.weekly.successRate)}`} icon={BarChart3} tone="violet" />
+          <StatTile label="İzlenen Video" value={String(data.weekly.videoViews)} icon={Video} tone="amber" />
+          <StatTile label="Çalışılan Dakika" value={String(data.weekly.minutes)} icon={TimerReset} tone="emerald" />
+        </div>
+      </Card>
 
       <section className="grid w-full gap-6 lg:grid-cols-2 2xl:grid-cols-[1.1fr_0.9fr]">
         <TopicProgressBoard
@@ -209,7 +210,6 @@ export default async function DashboardPage() {
               coverImage={pdf.coverImage}
               detailHref={`/pdfs/${pdf.slug}`}
               viewerHref={`/pdfs/${pdf.slug}/viewer`}
-              questionHref={`/question-mode/${pdf.slug}`}
             />
           ))}
         </div>
@@ -231,11 +231,11 @@ export default async function DashboardPage() {
                   </span>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-3">
+                  <Link href={`/pdfs/${pdf.slug}/viewer`}>
+                    <Button>PDF&apos;yi Aç</Button>
+                  </Link>
                   <Link href={`/pdfs/${pdf.slug}`}>
                     <Button variant="ghost">Detaya Git</Button>
-                  </Link>
-                  <Link href={`/question-mode/${pdf.slug}`}>
-                    <Button>Şimdi Çöz</Button>
                   </Link>
                 </div>
               </div>
@@ -246,8 +246,8 @@ export default async function DashboardPage() {
 
       <section className="grid w-full gap-6 md:grid-cols-2 2xl:grid-cols-3">
         {[
-          { label: "Günün Derece Sorusu", value: "Şimdi çöz", icon: Trophy, href: "/daily-question" },
-          { label: "İlerleme Paneli", value: "Grafikleri gör", icon: TrendingUp, href: "/progress" },
+          { label: "Günün Sorusu", value: "Şimdi çöz", icon: Trophy, href: "/daily-question" },
+          { label: "Formül Kartları", value: "Tekrar et", icon: Layers3, href: "/flashcards" },
           { label: "Deneme ve Net", value: "Kayıt ekle", icon: TimerReset, href: "/mock-exams" },
         ].map((item) => {
           const Icon = item.icon;

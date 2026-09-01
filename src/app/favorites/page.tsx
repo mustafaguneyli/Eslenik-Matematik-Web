@@ -13,11 +13,14 @@ export default async function FavoritesPage() {
   return (
     <StudentShell
       user={user}
+      variant="compact"
+      eyebrow="Profil"
       title="Favorilerim"
       description="PDF, soru ve formül kartı favorilerini tek listede tut."
     >
-      <div className="grid w-full gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {favorites.map((favorite) => (
+      {favorites.length ? (
+        <div className="grid w-full gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {favorites.map((favorite) => (
           <Card key={favorite.id} className="space-y-3">
             {favorite.pdf ? (
               <>
@@ -32,8 +35,8 @@ export default async function FavoritesPage() {
               <>
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">Soru</p>
                 <h2 className="font-semibold text-[var(--foreground)]">{favorite.question.content}</h2>
-                <Link href={`/question-mode/${favorite.question.pdf.slug}`}>
-                  <Button>Soru Moduna Git</Button>
+                <Link href={`/pdfs/${favorite.question.pdf.slug}`}>
+                  <Button>PDF Detayına Git</Button>
                 </Link>
               </>
             ) : null}
@@ -48,7 +51,12 @@ export default async function FavoritesPage() {
             ) : null}
           </Card>
         ))}
-      </div>
+        </div>
+      ) : (
+        <Card>
+          <p className="text-sm leading-7 text-[var(--muted)]">Henüz favori eklemedin. PDF ve formül kartlarından favorilere ekleyebilirsin.</p>
+        </Card>
+      )}
     </StudentShell>
   );
 }

@@ -24,7 +24,7 @@ export function LandingPageView() {
               Misafir olarak gir. Sınavını seç. İlk soruyu çöz. Kayıt sonra da olur; şimdi çalışma.
             </p>
             <div className="mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row">
-              <Link href="/dashboard">
+              <Link href="/oturum/misafir?next=/dashboard">
                 <Button size="lg" className="h-12 w-full bg-zinc-900 px-7 text-white hover:bg-zinc-800 sm:h-14 sm:w-auto">
                   Misafir olarak başla
                   <ArrowRight className="h-4 w-4" />

@@ -21,6 +21,8 @@ export default async function LeaderboardPage({
   return (
     <StudentShell
       user={user}
+      variant="compact"
+      eyebrow="Liderlik"
       title="Liderlik"
       description="Gerçek isim yerine rumuzlarla, çözülen soru sayısı ve başarı oranına göre anonim sıralamayı takip et."
     >

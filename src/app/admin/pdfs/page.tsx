@@ -27,8 +27,8 @@ export default async function AdminPdfsPage() {
       title="PDF Yönetimi"
       description="PDF setlerini yükle, yayın durumunu belirle ve konu hiyerarşisine bağla."
     >
-      <section className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
-        <Card className="space-y-4">
+      <section className="grid gap-6 xl:grid-cols-2">
+        <Card className="space-y-4 p-4 sm:p-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">Yeni PDF</p>
             <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">
@@ -76,7 +76,7 @@ export default async function AdminPdfsPage() {
           </form>
         </Card>
 
-        <Card className="space-y-4">
+        <Card className="space-y-4 p-4 sm:p-6">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">Mevcut Kaynaklar</p>
             <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BrainCircuit, Home, Target, TrendingUp, UserRound } from "lucide-react";
+import { BookOpenText, BrainCircuit, ChartPie, Home, UserRound } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 import { mobileNavigation } from "@/lib/constants";
@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 
 const icons = {
   "/dashboard": Home,
-  "/question-bank": Target,
+  "/pdfs": BookOpenText,
+  "/dagilim": ChartPie,
   "/daily-question": BrainCircuit,
-  "/progress": TrendingUp,
   "/profile": UserRound,
 } as const;
 
@@ -31,11 +31,13 @@ export function StudentMobileNav() {
               href={item.href}
               className={cn(
                 "flex flex-col items-center gap-1 rounded-[18px] px-1 py-2.5 transition duration-200",
-                active ? "bg-zinc-900 text-white shadow-sm" : "text-zinc-500 hover:bg-zinc-50 hover:text-zinc-900",
+                active ? "bg-zinc-900 !text-white shadow-sm" : "text-zinc-500 hover:bg-zinc-50 hover:!text-zinc-900",
               )}
             >
-              <Icon className="h-4 w-4" strokeWidth={active ? 2.25 : 1.75} />
-              <span className="text-[9px] font-semibold leading-none sm:text-[10px]">{item.label.split(" ")[0]}</span>
+              <Icon className={cn("h-4 w-4", active && "!text-white")} strokeWidth={active ? 2.25 : 1.75} />
+              <span className={cn("text-[9px] font-semibold leading-none sm:text-[10px]", active && "!text-white")}>
+                {item.label.split(" ")[0]}
+              </span>
             </Link>
           );
         })}

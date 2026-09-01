@@ -73,6 +73,11 @@ enum ActivityType {
   STREAK_EARNED
 }
 
+enum DistributionKind {
+  EXAM_SECTION
+  TOPIC
+}
+
 model User {
   id                   String                @id @default(cuid())
   email                String                @unique
@@ -137,6 +142,7 @@ model Exam {
   dailyQuestions DailyQuestion[]
   mockExams      MockExam[]
   netRecords     NetRecord[]
+  distributions  ExamDistribution[]
 }
 
 model Subject {
@@ -149,6 +155,7 @@ model Subject {
   topics      Topic[]
   pdfs        PdfResource[]
   questions   Question[]
+  distributions ExamDistribution[]
 
   @@unique([examId, slug])
   @@index([examId])
@@ -166,6 +173,7 @@ model Topic {
   questions   Question[]
   flashcards  Flashcard[]
   userStats   UserTopicStat[]
+  distributions ExamDistribution[]
 
   @@unique([subjectId, slug])
   @@index([subjectId])
@@ -597,4 +605,22 @@ model QuestionLearningOutcome {
   learningOutcome   LearningOutcome @relation(fields: [learningOutcomeId], references: [id], onDelete: Cascade)
 
   @@id([questionId, learningOutcomeId])
+}
+
+model ExamDistribution {
+  id            String           @id @default(cuid())
+  examId        String
+  kind          DistributionKind
+  label         String
+  questionCount Int
+  sortOrder     Int              @default(0)
+  subjectId     String?
+  topicId       String?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  exam          Exam             @relation(fields: [examId], references: [id], onDelete: Cascade)
+  subject       Subject?         @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  topic         Topic?           @relation(fields: [topicId], references: [id], onDelete: SetNull)
+
+  @@index([examId, kind])
 }

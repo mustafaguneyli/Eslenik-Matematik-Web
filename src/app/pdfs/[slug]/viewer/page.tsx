@@ -37,9 +37,6 @@ export default async function PdfViewerPage({
               <Button variant="ghost">Çözümü İzle</Button>
             </Link>
           ) : null}
-          <Link href={`/question-mode/${pdf.slug}`}>
-            <Button>Çözmeye Başla</Button>
-          </Link>
         </>
       }
     >

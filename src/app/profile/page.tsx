@@ -14,6 +14,8 @@ export default async function ProfilePage() {
   return (
     <StudentShell
       user={user}
+      variant="compact"
+      eyebrow="Profil"
       title="Profil"
       description="Rumuzun, sınav tipin, çalışma serin ve rozetlerin tek sayfada toplu dursun."
     >

@@ -44,6 +44,7 @@ async function main() {
   await prisma.topic.deleteMany();
   await prisma.subject.deleteMany();
   await prisma.dailyQuestion.deleteMany();
+  await prisma.examDistribution.deleteMany();
   await prisma.exam.deleteMany();
   await prisma.profile.deleteMany();
   await prisma.user.deleteMany();
@@ -84,11 +85,19 @@ async function main() {
     prisma.subject.create({ data: { examId: aytExam.id, name: "Matematik", slug: "matematik" } }),
   ]);
 
-  const [problems, triangles, derivative, factors] = await Promise.all([
+  const [problems, triangles, derivative, factors, integral, limit, trigonometry, logarithm, functions, equations, dataInterpretation] =
+    await Promise.all([
     prisma.topic.create({ data: { subjectId: tytMath.id, name: "Problemler", slug: "problemler" } }),
     prisma.topic.create({ data: { subjectId: tytMath.id, name: "Üçgenler", slug: "ucgenler" } }),
     prisma.topic.create({ data: { subjectId: aytMath.id, name: "Türev", slug: "turev" } }),
     prisma.topic.create({ data: { subjectId: lgsMath.id, name: "Çarpanlar ve Katlar", slug: "carpanlar-ve-katlar" } }),
+    prisma.topic.create({ data: { subjectId: aytMath.id, name: "İntegral", slug: "integral" } }),
+    prisma.topic.create({ data: { subjectId: aytMath.id, name: "Limit", slug: "limit" } }),
+    prisma.topic.create({ data: { subjectId: aytMath.id, name: "Trigonometri", slug: "trigonometri" } }),
+    prisma.topic.create({ data: { subjectId: aytMath.id, name: "Logaritma", slug: "logaritma" } }),
+    prisma.topic.create({ data: { subjectId: tytMath.id, name: "Fonksiyonlar", slug: "fonksiyonlar" } }),
+    prisma.topic.create({ data: { subjectId: tytMath.id, name: "Denklemler", slug: "denklemler" } }),
+    prisma.topic.create({ data: { subjectId: lgsMath.id, name: "Veri Analizi", slug: "veri-analizi" } }),
   ]);
 
   const [ageProblems, derivativeApps] = await Promise.all([
@@ -97,6 +106,27 @@ async function main() {
   ]);
 
   await prisma.subTopic.create({ data: { topicId: triangles.id, name: "Benzerlik", slug: "benzerlik" } });
+
+  await prisma.examDistribution.createMany({
+    data: [
+      { examId: tytExam.id, kind: "EXAM_SECTION", label: "Temel Matematik", questionCount: 30, sortOrder: 1, subjectId: tytMath.id },
+      { examId: tytExam.id, kind: "EXAM_SECTION", label: "Geometri", questionCount: 10, sortOrder: 2 },
+      { examId: tytExam.id, kind: "TOPIC", label: "Problemler", questionCount: 12, sortOrder: 1, topicId: problems.id },
+      { examId: tytExam.id, kind: "TOPIC", label: "Üçgenler", questionCount: 8, sortOrder: 2, topicId: triangles.id },
+      { examId: tytExam.id, kind: "TOPIC", label: "Fonksiyonlar", questionCount: 7, sortOrder: 3, topicId: functions.id },
+      { examId: tytExam.id, kind: "TOPIC", label: "Denklemler", questionCount: 6, sortOrder: 4, topicId: equations.id },
+      { examId: aytExam.id, kind: "EXAM_SECTION", label: "İleri Matematik", questionCount: 30, sortOrder: 1, subjectId: aytMath.id },
+      { examId: aytExam.id, kind: "EXAM_SECTION", label: "Geometri", questionCount: 10, sortOrder: 2 },
+      { examId: aytExam.id, kind: "TOPIC", label: "Türev", questionCount: 10, sortOrder: 1, topicId: derivative.id },
+      { examId: aytExam.id, kind: "TOPIC", label: "İntegral", questionCount: 8, sortOrder: 2, topicId: integral.id },
+      { examId: aytExam.id, kind: "TOPIC", label: "Limit", questionCount: 6, sortOrder: 3, topicId: limit.id },
+      { examId: aytExam.id, kind: "TOPIC", label: "Trigonometri", questionCount: 7, sortOrder: 4, topicId: trigonometry.id },
+      { examId: aytExam.id, kind: "TOPIC", label: "Logaritma", questionCount: 5, sortOrder: 5, topicId: logarithm.id },
+      { examId: lgsExam.id, kind: "EXAM_SECTION", label: "Matematik", questionCount: 20, sortOrder: 1, subjectId: lgsMath.id },
+      { examId: lgsExam.id, kind: "TOPIC", label: "Çarpanlar ve Katlar", questionCount: 6, sortOrder: 1, topicId: factors.id },
+      { examId: lgsExam.id, kind: "TOPIC", label: "Veri Analizi", questionCount: 4, sortOrder: 2, topicId: dataInterpretation.id },
+    ],
+  });
 
   const [outcome1, outcome2, outcome3] = await Promise.all([
     prisma.learningOutcome.create({

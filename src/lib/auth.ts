@@ -63,17 +63,23 @@ export async function getCurrentUser() {
 }
 
 export async function requireUser() {
+  const payload = await getSessionPayload();
   const user = await getCurrentUser();
+
   if (!user || !user.isActive || user.isBanned) {
-    redirect("/");
+    if (payload) {
+      await clearSession();
+    }
+    redirect("/oturum/misafir?next=/dashboard");
   }
+
   return user;
 }
 
 export async function requireAdmin() {
   const user = await requireUser();
   if (!isAdminRole(user.role)) {
-    redirect("/");
+    redirect("/yonetim-giris?next=/yonetim");
   }
   return user;
 }

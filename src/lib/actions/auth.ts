@@ -72,6 +72,10 @@ export async function registerAction(formData: FormData) {
   redirect("/dashboard");
 }
 
+export type AdminLoginState = {
+  error?: string;
+};
+
 export async function loginAction(formData: FormData) {
   const parsed = loginSchema.parse({
     email: String(formData.get("email") ?? ""),
@@ -92,8 +96,37 @@ export async function loginAction(formData: FormData) {
   redirect(getSafeAdminRedirectPath(formData.get("next")));
 }
 
-export async function adminLoginAction(formData: FormData) {
-  return loginAction(formData);
+export async function adminLoginAction(
+  _prevState: AdminLoginState,
+  formData: FormData,
+): Promise<AdminLoginState> {
+  const parsed = loginSchema.safeParse({
+    email: String(formData.get("email") ?? ""),
+    password: String(formData.get("password") ?? ""),
+  });
+
+  if (!parsed.success) {
+    return { error: "Geçerli bir e-posta ve en az 6 karakterli şifre gir." };
+  }
+
+  try {
+    assertRateLimit(`login:${parsed.data.email}`, 10, 60_000);
+  } catch (error) {
+    return {
+      error: error instanceof Error ? error.message : "Çok fazla deneme yaptın. Lütfen biraz sonra tekrar dene.",
+    };
+  }
+
+  const user = await db.user.findUnique({
+    where: { email: parsed.data.email },
+  });
+
+  if (!user || user.isGuest || !isAdminRole(user.role) || !(await compare(parsed.data.password, user.passwordHash))) {
+    return { error: "Yönetici bilgileri hatalı." };
+  }
+
+  await createSession(user.id, user.role);
+  redirect(getSafeAdminRedirectPath(formData.get("next")));
 }
 
 export async function logoutAction() {
@@ -110,6 +143,10 @@ export async function updateExamPreferenceAction(formData: FormData) {
     data: { examType },
   });
 
+  revalidatePath("/", "layout");
   revalidatePath("/dashboard");
-  revalidatePath("/onboarding");
+  revalidatePath("/daily-question");
+  revalidatePath("/flashcards");
+  revalidatePath("/pdfs");
+  revalidatePath("/dagilim");
 }

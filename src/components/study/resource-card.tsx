@@ -25,7 +25,6 @@ type StudyResourceCardProps = {
   coverImage?: string | null;
   detailHref: string;
   viewerHref?: string;
-  questionHref?: string;
   className?: string;
   orientation?: "vertical" | "horizontal";
 };
@@ -46,7 +45,6 @@ export function StudyResourceCard({
   coverImage,
   detailHref,
   viewerHref,
-  questionHref,
   className,
   orientation = "vertical",
 }: StudyResourceCardProps) {
@@ -156,17 +154,12 @@ export function StudyResourceCard({
         </div>
 
         <div className="flex flex-wrap gap-3">
-          {questionHref ? (
-            <Link href={questionHref}>
-              <Button>Çözmeye Başla</Button>
-            </Link>
-          ) : null}
-          <Link href={detailHref}>
-            <Button variant={questionHref ? "secondary" : "primary"}>{questionHref ? "PDF'yi Görüntüle" : "Detayı Aç"}</Button>
+          <Link href={viewerHref ?? detailHref}>
+            <Button>{viewerHref ? "PDF'yi Aç" : "Detayı Aç"}</Button>
           </Link>
           {viewerHref ? (
-            <Link href={viewerHref}>
-              <Button variant="ghost">İçeride Aç</Button>
+            <Link href={detailHref}>
+              <Button variant="secondary">Detay</Button>
             </Link>
           ) : null}
         </div>

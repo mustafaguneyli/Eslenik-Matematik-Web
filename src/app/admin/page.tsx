@@ -1,26 +1,36 @@
-import { Eye, FileText, MessageSquare, PlayCircle, UserRound, WandSparkles } from "lucide-react";
+import Link from "next/link";
+import { Eye, FileText, MessageSquare, PlayCircle, Plus, SlidersHorizontal, UserRound, WandSparkles } from "lucide-react";
 
+import { AdminEmptyState } from "@/components/admin/admin-empty-state";
+import { AdminSection } from "@/components/admin/admin-section";
+import { AdminStatCard } from "@/components/admin/admin-stat-card";
 import { AdminShell } from "@/components/layout/admin-shell";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { requireAdmin } from "@/lib/auth";
 import { getAdminOverview } from "@/lib/queries";
 import { formatCompactNumber } from "@/lib/utils";
 
-const overviewIcons = [UserRound, UserRound, FileText, WandSparkles, Eye, PlayCircle, MessageSquare];
+const quickLinks = [
+  { href: "/yonetim/pdfs", label: "PDF Ekle", icon: Plus },
+  { href: "/yonetim/questions", label: "Soru Ekle", icon: WandSparkles },
+  { href: "/yonetim/distribution", label: "Dağılım", icon: SlidersHorizontal },
+  { href: "/yonetim/comments", label: "Yorumlar", icon: MessageSquare },
+];
 
 export default async function AdminDashboardPage() {
   const user = await requireAdmin();
   const data = await getAdminOverview();
 
   const metrics = [
-    { label: "Toplam Kullanıcı", value: data.totals.totalUsers },
-    { label: "Aktif Kullanıcı", value: data.totals.activeUsers },
-    { label: "Toplam PDF", value: data.totals.totalPdfs },
-    { label: "Toplam Soru", value: data.totals.totalQuestions },
-    { label: "Bu Hafta Çözülen", value: data.totals.weeklySolutions },
-    { label: "PDF Görüntülenme", value: data.totals.totalPdfViews },
-    { label: "Video İzlenme", value: data.totals.totalVideoViews },
-    { label: "Toplam Yorum", value: data.totals.totalComments },
+    { label: "Toplam Kullanıcı", value: data.totals.totalUsers, icon: UserRound, tone: "default" as const },
+    { label: "Aktif Kullanıcı", value: data.totals.activeUsers, icon: UserRound, tone: "success" as const },
+    { label: "Toplam PDF", value: data.totals.totalPdfs, icon: FileText, tone: "accent" as const },
+    { label: "Toplam Soru", value: data.totals.totalQuestions, icon: WandSparkles, tone: "accent" as const },
+    { label: "Bu Hafta Çözülen", value: data.totals.weeklySolutions, icon: Eye, tone: "success" as const },
+    { label: "PDF Görüntülenme", value: data.totals.totalPdfViews, icon: FileText, tone: "default" as const },
+    { label: "Video İzlenme", value: data.totals.totalVideoViews, icon: PlayCircle, tone: "default" as const },
+    { label: "Toplam Yorum", value: data.totals.totalComments, icon: MessageSquare, tone: "warning" as const },
   ];
 
   return (
@@ -28,108 +38,120 @@ export default async function AdminDashboardPage() {
       user={user}
       title="Kontrol Paneli Özeti"
       description="İçerik performansı, kullanıcı aktivitesi ve moderasyon akışını tek yerden takip et."
-    >
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {metrics.map((item, index) => {
-          const Icon = overviewIcons[index % overviewIcons.length];
-
-          return (
-            <Card key={item.label} className="space-y-4">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--surface)] text-[var(--primary)]">
+      header="dashboard"
+      actions={
+        <>
+          {quickLinks.map((link) => {
+            const Icon = link.icon;
+            return (
+              <Button key={link.href} asChild variant="secondary" className="border-white/15 bg-white/10 text-white hover:bg-white/16">
+                <Link href={link.href}>
                   <Icon className="h-4 w-4" />
-                </div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">{item.label}</p>
-              </div>
-              <p className="font-[family-name:var(--font-display)] text-3xl font-bold text-[var(--foreground)]">
-                {formatCompactNumber(item.value)}
-              </p>
-            </Card>
-          );
-        })}
+                  {link.label}
+                </Link>
+              </Button>
+            );
+          })}
+        </>
+      }
+    >
+      <section className="grid w-full grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4 lg:gap-4">
+        {metrics.map((item) => (
+          <AdminStatCard key={item.label} label={item.label} value={formatCompactNumber(item.value)} icon={item.icon} tone={item.tone} />
+        ))}
       </section>
 
-      <section className="mt-6 grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
-        <Card className="space-y-5">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">En Popüler İçerikler</p>
-            <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">
-              Öğrencilerin en sık açtığı PDF setleri
-            </h2>
-          </div>
-          <div className="space-y-4">
-            {data.popularPdfs.map((pdf) => (
-              <div key={pdf.id} className="rounded-[28px] border border-[var(--border)] bg-white p-5">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <p className="font-semibold text-[var(--foreground)]">{pdf.title}</p>
-                    <p className="mt-1 text-sm text-[var(--muted)]">
-                      {pdf.exam.name} · {pdf.topic.name}
-                    </p>
-                  </div>
-                  <div className="rounded-full bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--primary)]">
-                    {formatCompactNumber(pdf.viewCount)} görüntüleme
-                  </div>
-                </div>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl bg-[var(--surface)] p-3">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">Tamamlanma</p>
-                    <p className="mt-2 text-lg font-bold text-[var(--foreground)]">{formatCompactNumber(pdf.completionCount)}</p>
-                  </div>
-                  <div className="rounded-2xl bg-[var(--surface)] p-3">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">Ortalama Başarı</p>
-                    <p className="mt-2 text-lg font-bold text-[var(--foreground)]">%{Math.round(pdf.averageSuccessRate)}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
-
-        <div className="grid gap-6">
-          <Card className="space-y-5">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">Moderasyon</p>
-              <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">
-                Bekleyen yorumlar
-              </h2>
-            </div>
-            {data.pendingComments.length ? (
+      <section className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
+        <Card className="w-full space-y-5 p-4 sm:p-5">
+          <AdminSection
+            eyebrow="En Popüler İçerikler"
+            title="Öğrencilerin en sık açtığı PDF setleri"
+            actions={
+              <Button asChild variant="ghost" size="sm">
+                <Link href="/yonetim/pdfs">Tüm PDF&apos;ler</Link>
+              </Button>
+            }
+          >
+            {data.popularPdfs.length ? (
               <div className="space-y-3">
-                {data.pendingComments.map((comment) => (
-                  <div key={comment.id} className="rounded-[24px] border border-[var(--border)] bg-white p-4">
-                    <p className="font-semibold text-[var(--foreground)]">
-                      {comment.authorName ?? comment.user.profile?.displayName ?? comment.user.profile?.username ?? "Anonim"}
-                    </p>
-                    <p className="mt-1 text-sm text-[var(--muted)]">{comment.pdf.title}</p>
-                    <p className="mt-3 text-sm leading-7 text-[var(--foreground)]">{comment.content}</p>
+                {data.popularPdfs.map((pdf) => (
+                  <div key={pdf.id} className="rounded-[20px] border border-[var(--border)] bg-white p-4 sm:p-5">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="min-w-0">
+                        <p className="font-semibold text-[var(--foreground)]">{pdf.title}</p>
+                        <p className="mt-1 text-sm text-[var(--muted)]">
+                          {pdf.exam.name} · {pdf.topic.name}
+                        </p>
+                      </div>
+                      <span className="inline-flex w-fit rounded-full bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--primary)]">
+                        {formatCompactNumber(pdf.viewCount)} görüntüleme
+                      </span>
+                    </div>
+                    <div className="mt-4 grid grid-cols-2 gap-3">
+                      <div className="rounded-2xl bg-[var(--surface)] p-3">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">Tamamlanma</p>
+                        <p className="mt-2 text-lg font-bold text-[var(--foreground)]">{formatCompactNumber(pdf.completionCount)}</p>
+                      </div>
+                      <div className="rounded-2xl bg-[var(--surface)] p-3">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">Ortalama Başarı</p>
+                        <p className="mt-2 text-lg font-bold text-[var(--foreground)]">%{Math.round(pdf.averageSuccessRate)}</p>
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="rounded-[24px] border border-dashed border-[var(--border)] bg-[var(--surface)] p-5 text-sm text-[var(--muted)]">
-                Şu anda bekleyen yorum bulunmuyor.
-              </div>
+              <AdminEmptyState title="Henüz popüler PDF verisi yok." description="Öğrenciler PDF açtıkça burada görünür." />
             )}
+          </AdminSection>
+        </Card>
+
+        <div className="grid w-full gap-4 lg:gap-5">
+          <Card className="w-full space-y-5 p-4 sm:p-5">
+            <AdminSection
+              eyebrow="Moderasyon"
+              title="Bekleyen yorumlar"
+              actions={
+                <Button asChild variant="ghost" size="sm">
+                  <Link href="/yonetim/comments">Tümünü Gör</Link>
+                </Button>
+              }
+            >
+              {data.pendingComments.length ? (
+                <div className="space-y-3">
+                  {data.pendingComments.map((comment) => (
+                    <div key={comment.id} className="rounded-[20px] border border-[var(--border)] bg-white p-4">
+                      <p className="font-semibold text-[var(--foreground)]">
+                        {comment.authorName ?? comment.user.profile?.displayName ?? comment.user.profile?.username ?? "Anonim"}
+                      </p>
+                      <p className="mt-1 text-sm text-[var(--muted)]">{comment.pdf.title}</p>
+                      <p className="mt-3 line-clamp-3 text-sm leading-7 text-[var(--foreground)]">{comment.content}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <AdminEmptyState title="Bekleyen yorum yok." />
+              )}
+            </AdminSection>
           </Card>
 
-          <Card className="space-y-5">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">Zor Sorular</p>
-              <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">
-                En çok zorlayan içerikler
-              </h2>
-            </div>
-            <div className="space-y-3">
-              {data.difficultQuestions.map((question) => (
-                <div key={question.id} className="rounded-[24px] border border-[var(--border)] bg-white p-4">
-                  <p className="font-semibold text-[var(--foreground)]">
-                    {question.pdf.title} · Soru {question.number}
-                  </p>
-                  <p className="mt-1 text-sm text-[var(--muted)]">{question.wrongCount} yanlış işaretlenme</p>
+          <Card className="w-full space-y-5 p-4 sm:p-5">
+            <AdminSection eyebrow="Zor Sorular" title="En çok zorlayan içerikler">
+              {data.difficultQuestions.length ? (
+                <div className="space-y-3">
+                  {data.difficultQuestions.map((question) => (
+                    <div key={question.id} className="rounded-[20px] border border-[var(--border)] bg-white p-4">
+                      <p className="font-semibold text-[var(--foreground)]">
+                        {question.pdf.title} · Soru {question.number}
+                      </p>
+                      <p className="mt-1 text-sm text-[var(--muted)]">{question.wrongCount} yanlış işaretlenme</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              ) : (
+                <AdminEmptyState title="Zor soru verisi henüz oluşmadı." />
+              )}
+            </AdminSection>
           </Card>
         </div>
       </section>

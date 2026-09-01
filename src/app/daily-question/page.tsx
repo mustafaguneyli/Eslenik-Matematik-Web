@@ -12,7 +12,9 @@ export default async function DailyQuestionPage() {
   return (
     <StudentShell
       user={user}
-      title="Günün Derece Sorusu"
+      variant="compact"
+      eyebrow="Günün Sorusu"
+      title="Günün Sorusu"
       description="Cevabını vermeden sonuçları görmezsin; cevap sonrasında topluluk dağılımı ve çözüm alanı açılır."
     >
       {data ? (

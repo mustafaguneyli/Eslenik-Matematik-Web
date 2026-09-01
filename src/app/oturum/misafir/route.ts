@@ -26,8 +26,15 @@ export async function GET(request: NextRequest) {
 
   if (existingToken) {
     try {
-      await verifySessionToken(existingToken);
-      return NextResponse.redirect(new URL(nextPath, request.url));
+      const payload = await verifySessionToken(existingToken);
+      const existingUser = await db.user.findUnique({
+        where: { id: payload.userId },
+        select: { id: true, isActive: true, isBanned: true },
+      });
+
+      if (existingUser?.isActive && !existingUser.isBanned) {
+        return NextResponse.redirect(new URL(nextPath, request.url));
+      }
     } catch {
       // Ignore invalid cookies and issue a fresh guest session.
     }
@@ -51,6 +58,7 @@ export async function GET(request: NextRequest) {
   });
 
   const response = NextResponse.redirect(new URL(nextPath, request.url));
+  response.cookies.delete(SESSION_COOKIE);
   response.cookies.set(
     SESSION_COOKIE,
     await signSessionToken({ userId: user.id, role: user.role }),

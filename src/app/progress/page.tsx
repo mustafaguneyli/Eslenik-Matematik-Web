@@ -28,6 +28,8 @@ export default async function ProgressPage() {
   return (
     <StudentShell
       user={user}
+      variant="compact"
+      eyebrow="İlerleme"
       title="İlerleme ve Analiz"
       description="Net değişimini, konu başarılarını ve tekrar önceliklerini sade bir çalışma panelinde takip et."
     >

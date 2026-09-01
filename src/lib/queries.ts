@@ -473,3 +473,79 @@ export async function getLandingPageData() {
     latestPdfs,
   };
 }
+
+function withPercentages<T extends { questionCount: number }>(items: T[]) {
+  const total = items.reduce((sum, item) => sum + item.questionCount, 0);
+
+  return {
+    total,
+    items: items.map((item) => ({
+      ...item,
+      percentage: total ? Math.round((item.questionCount / total) * 100) : 0,
+    })),
+  };
+}
+
+export async function getExamDistributionData(examType: ExamType) {
+  const exam = await db.exam.findUnique({
+    where: { type: examType },
+    include: {
+      subjects: {
+        include: {
+          _count: { select: { questions: true } },
+          topics: {
+            include: {
+              _count: { select: { questions: true } },
+            },
+          },
+        },
+      },
+    },
+  });
+
+  if (!exam) {
+    return {
+      exam: null,
+      sections: { total: 0, items: [] as Array<{ id: string; label: string; questionCount: number; percentage: number; platformCount?: number }> },
+      topics: { total: 0, items: [] as Array<{ id: string; label: string; questionCount: number; percentage: number; platformCount?: number }> },
+    };
+  }
+
+  const distributions = await db.examDistribution.findMany({
+    where: { examId: exam.id },
+    include: {
+      subject: true,
+      topic: true,
+    },
+    orderBy: [{ kind: "asc" }, { sortOrder: "asc" }, { label: "asc" }],
+  });
+
+  const sectionRows = distributions.filter((item) => item.kind === "EXAM_SECTION");
+  const topicRows = distributions.filter((item) => item.kind === "TOPIC");
+
+  const platformTopicCounts = new Map(
+    exam.subjects.flatMap((subject) => subject.topics).map((topic) => [topic.id, topic._count.questions]),
+  );
+
+  const sections = withPercentages(
+    sectionRows.map((item) => ({
+      id: item.id,
+      label: item.label,
+      questionCount: item.questionCount,
+      platformCount: item.subjectId
+        ? exam.subjects.find((subject) => subject.id === item.subjectId)?._count.questions
+        : undefined,
+    })),
+  );
+
+  const topics = withPercentages(
+    topicRows.map((item) => ({
+      id: item.id,
+      label: item.label,
+      questionCount: item.questionCount,
+      platformCount: item.topicId ? platformTopicCounts.get(item.topicId) ?? 0 : undefined,
+    })),
+  );
+
+  return { exam, sections, topics };
+}

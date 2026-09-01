@@ -13,11 +13,14 @@ export default async function WrongQuestionsPage() {
   return (
     <StudentShell
       user={user}
+      variant="compact"
+      eyebrow="Tekrar"
       title="Yanlış Sorularım"
       description="Yanlış yaptığın sorular otomatik arşivlenir; istediğin zaman tekrar çözebilirsin."
     >
-      <div className="grid w-full gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {data.wrongQuestions.map((item) => (
+      {data.wrongQuestions.length ? (
+        <div className="grid w-full gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {data.wrongQuestions.map((item) => (
           <Card key={item.id} className="space-y-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">{item.question.topic.name}</p>
@@ -25,7 +28,7 @@ export default async function WrongQuestionsPage() {
             </div>
             <div className="flex gap-3">
               <Button asChild>
-                <Link href={`/question-mode/${item.question.pdf.slug}`}>Tekrar Çöz</Link>
+                <Link href={`/pdfs/${item.question.pdf.slug}/viewer`}>PDF&apos;yi Aç</Link>
               </Button>
               <Button asChild variant="ghost">
                 <Link href={`/pdfs/${item.question.pdf.slug}`}>PDF Detayı</Link>
@@ -33,7 +36,12 @@ export default async function WrongQuestionsPage() {
             </div>
           </Card>
         ))}
-      </div>
+        </div>
+      ) : (
+        <Card>
+          <p className="text-sm leading-7 text-[var(--muted)]">Henüz yanlış soru arşivin yok. Çözdükçe burada birikecek.</p>
+        </Card>
+      )}
     </StudentShell>
   );
 }

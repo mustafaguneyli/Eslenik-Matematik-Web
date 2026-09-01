@@ -1,6 +1,8 @@
 import { AdminShell } from "@/components/layout/admin-shell";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { AdminEmptyState } from "@/components/admin/admin-empty-state";
+import { AdminSection } from "@/components/admin/admin-section";
 import { updateCommentStatusAction } from "@/lib/actions/admin";
 import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
@@ -25,20 +27,15 @@ export default async function AdminCommentsPage() {
       title="Yorum Moderasyonu"
       description="Yorumları yayına almadan önce kontrol et, gizle veya gerekirse kaldır."
     >
-      <Card className="space-y-5">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">Yorum Kuyruğu</p>
-          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">
-            Son yorumlar
-          </h2>
-        </div>
+      <Card className="space-y-5 p-4 sm:p-6">
+        <AdminSection eyebrow="Yorum Kuyruğu" title="Son yorumlar" />
 
         <div className="space-y-4">
           {comments.length ? (
             comments.map((comment) => (
-              <div key={comment.id} className="space-y-4 rounded-[28px] border border-[var(--border)] bg-white p-5">
+              <div key={comment.id} className="space-y-4 rounded-[20px] border border-[var(--border)] bg-white p-4 sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-[var(--foreground)]">
                       {comment.authorName ?? comment.user.profile?.displayName ?? comment.user.profile?.username ?? "Anonim"}
                     </p>
@@ -51,23 +48,27 @@ export default async function AdminCommentsPage() {
 
                 <p className="text-sm leading-7 text-[var(--foreground)]">{comment.content}</p>
 
-                <div className="flex flex-wrap gap-3">
-                  <form action={updateCommentStatusAction.bind(null, comment.id, "PUBLISHED")}>
-                    <Button variant="secondary">Yayına Al</Button>
+                <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:gap-3">
+                  <form action={updateCommentStatusAction.bind(null, comment.id, "PUBLISHED")} className="sm:contents">
+                    <Button variant="secondary" className="w-full sm:w-auto">
+                      Yayına Al
+                    </Button>
                   </form>
-                  <form action={updateCommentStatusAction.bind(null, comment.id, "HIDDEN")}>
-                    <Button variant="ghost">Gizle</Button>
+                  <form action={updateCommentStatusAction.bind(null, comment.id, "HIDDEN")} className="sm:contents">
+                    <Button variant="ghost" className="w-full sm:w-auto">
+                      Gizle
+                    </Button>
                   </form>
-                  <form action={updateCommentStatusAction.bind(null, comment.id, "DELETED")}>
-                    <Button variant="danger">Sil</Button>
+                  <form action={updateCommentStatusAction.bind(null, comment.id, "DELETED")} className="sm:contents">
+                    <Button variant="danger" className="w-full sm:w-auto">
+                      Sil
+                    </Button>
                   </form>
                 </div>
               </div>
             ))
           ) : (
-            <div className="rounded-[28px] border border-dashed border-[var(--border)] bg-[var(--surface)] p-6 text-sm text-[var(--muted)]">
-              Gösterilecek yorum bulunmuyor.
-            </div>
+            <AdminEmptyState title="Gösterilecek yorum bulunmuyor." />
           )}
         </div>
       </Card>

@@ -13,6 +13,8 @@ export default async function SettingsPage() {
   return (
     <StudentShell
       user={user}
+      variant="compact"
+      eyebrow="Ayarlar"
       title="Ayarlar"
       description="Profil bilgilerini, hedefini ve sınav tipini güncelle."
     >

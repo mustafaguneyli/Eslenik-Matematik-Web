@@ -11,6 +11,8 @@ export default async function OnboardingPage() {
   return (
     <StudentShell
       user={user}
+      variant="compact"
+      eyebrow="Hoş geldin"
       title="Hangi sınava hazırlanıyorsun?"
       description="Bu tercih dashboard önerilerini, günlük soruyu ve soru akışını kişiselleştirir."
     >

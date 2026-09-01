@@ -14,6 +14,8 @@ export default async function NetCalculatorPage() {
   return (
     <StudentShell
       user={user}
+      variant="compact"
+      eyebrow="Net"
       title="Net Hesaplayıcı"
       description="Doğru, yanlış ve boş sayılarını gir; netini kaydedip ilerleme paneline taşı."
     >

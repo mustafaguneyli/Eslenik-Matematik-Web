@@ -35,7 +35,7 @@ export function MarketingHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/dashboard" className="hidden sm:block">
+          <Link href="/oturum/misafir?next=/dashboard" className="hidden sm:block">
             <Button size="sm" className="bg-zinc-900 text-white hover:bg-zinc-800">
               Misafir olarak başla
             </Button>
@@ -66,7 +66,7 @@ export function MarketingHeader() {
             ))}
           </div>
           <div className="mt-3">
-            <Link href="/dashboard" onClick={() => setOpen(false)}>
+            <Link href="/oturum/misafir?next=/dashboard" onClick={() => setOpen(false)}>
               <Button className="h-12 w-full bg-zinc-900 text-white hover:bg-zinc-800">Misafir olarak başla</Button>
             </Link>
           </div>

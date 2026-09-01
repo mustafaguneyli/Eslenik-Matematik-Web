@@ -49,7 +49,7 @@ export function DailyQuestionCard({
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full bg-[#fff3e8] px-4 py-2 text-sm font-semibold text-[#b45309]">
               <Flame className="h-4 w-4" />
-              Günün Derece Sorusu
+              Günün Sorusu
             </div>
             <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold leading-tight text-[var(--foreground)]">
               {question.questionText}

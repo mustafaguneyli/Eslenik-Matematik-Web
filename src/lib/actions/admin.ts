@@ -204,3 +204,42 @@ export async function createCategoryAction(formData: FormData) {
 
   revalidatePath("/admin/categories");
 }
+
+export async function createDistributionAction(formData: FormData) {
+  await requireAdmin();
+
+  const kind = String(formData.get("kind") ?? "EXAM_SECTION") as "EXAM_SECTION" | "TOPIC";
+  const examId = String(formData.get("examId") ?? "");
+  const label = String(formData.get("label") ?? "").trim();
+  const questionCount = Number(formData.get("questionCount") ?? 0);
+  const sortOrder = Number(formData.get("sortOrder") ?? 0);
+  const subjectId = String(formData.get("subjectId") ?? "") || undefined;
+  const topicId = String(formData.get("topicId") ?? "") || undefined;
+
+  if (!examId || !label || questionCount <= 0) return;
+
+  await db.examDistribution.create({
+    data: {
+      examId,
+      kind,
+      label,
+      questionCount,
+      sortOrder,
+      subjectId: kind === "EXAM_SECTION" ? subjectId : undefined,
+      topicId: kind === "TOPIC" ? topicId : undefined,
+    },
+  });
+
+  revalidatePath("/admin/distribution");
+  revalidatePath("/dagilim");
+}
+
+export async function deleteDistributionAction(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+
+  await db.examDistribution.delete({ where: { id } });
+  revalidatePath("/admin/distribution");
+  revalidatePath("/dagilim");
+}

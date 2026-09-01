@@ -20,22 +20,20 @@ export const DIFFICULTY_COLORS = {
 
 export const studentNavigation = [
   { href: "/dashboard", label: "Ana Sayfa" },
-  { href: "/question-bank", label: "Soru Bankası" },
-  { href: "/pdfs", label: "PDF'ler" },
+  { href: "/pdfs", label: "PDF'ler", sublabel: "Kaynaklar" },
+  { href: "/dagilim", label: "Dağılım" },
   { href: "/daily-question", label: "Günün Sorusu" },
   { href: "/flashcards", label: "Formül Kartları" },
-  { href: "/progress", label: "Net Takibi" },
-  { href: "/leaderboard", label: "Liderlik" },
   { href: "/profile", label: "Profil" },
-];
+] as const;
 
 export const mobileNavigation = [
   { href: "/dashboard", label: "Ana Sayfa" },
-  { href: "/question-bank", label: "Sorular" },
+  { href: "/pdfs", label: "Kaynaklar" },
+  { href: "/dagilim", label: "Dağılım" },
   { href: "/daily-question", label: "Günün Sorusu" },
-  { href: "/progress", label: "İlerleme" },
   { href: "/profile", label: "Profil" },
-];
+] as const;
 
 export const adminNavigation = [
   { href: "/yonetim", label: "Kontrol Paneli" },
@@ -44,6 +42,7 @@ export const adminNavigation = [
   { href: "/yonetim/videos", label: "Video Yönetimi" },
   { href: "/yonetim/categories", label: "Kategori Yönetimi" },
   { href: "/yonetim/outcomes", label: "Kazanım Yönetimi" },
+  { href: "/yonetim/distribution", label: "Soru Dağılımı" },
   { href: "/yonetim/daily-question", label: "Günün Sorusu" },
   { href: "/yonetim/flashcards", label: "Formül Kartları" },
   { href: "/yonetim/users", label: "Kullanıcılar" },

@@ -1,5 +1,4 @@
-import { BarChart3, CircleHelp, FileText } from "lucide-react";
-
+import { AdminSection } from "@/components/admin/admin-section";
 import { AdminShell } from "@/components/layout/admin-shell";
 import { Card } from "@/components/ui/card";
 import { ProgressBar } from "@/components/ui/progress";
@@ -31,19 +30,9 @@ export default async function AdminAnalyticsPage() {
       title="Analitik"
       description="İçerik tüketimini, zorlayıcı soruları ve hangi konuların daha yoğun çalışıldığını izleyin."
     >
-      <section className="grid gap-6 xl:grid-cols-3">
-        <Card className="space-y-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--surface)] text-[var(--primary)]">
-              <FileText className="h-4 w-4" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">PDF Analitiği</p>
-              <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">
-                En çok görüntülenen PDF&apos;ler
-              </h2>
-            </div>
-          </div>
+      <section className="grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
+        <Card className="space-y-5 p-4 sm:p-6">
+          <AdminSection eyebrow="PDF Analitiği" title="En çok görüntülenen PDF'ler" />
           <div className="space-y-4">
             {pdfs.map((pdf) => (
               <div key={pdf.id} className="rounded-[24px] border border-[var(--border)] bg-white p-4">
@@ -60,18 +49,8 @@ export default async function AdminAnalyticsPage() {
           </div>
         </Card>
 
-        <Card className="space-y-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--surface)] text-[var(--primary)]">
-              <CircleHelp className="h-4 w-4" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">Soru Analitiği</p>
-              <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">
-                En çok zorlayan sorular
-              </h2>
-            </div>
-          </div>
+        <Card className="space-y-5 p-4 sm:p-6">
+          <AdminSection eyebrow="Soru Analitiği" title="En çok zorlayan sorular" />
           <div className="space-y-4">
             {questions.map((question) => (
               <div key={question.id} className="rounded-[24px] border border-[var(--border)] bg-white p-4">
@@ -90,18 +69,8 @@ export default async function AdminAnalyticsPage() {
           </div>
         </Card>
 
-        <Card className="space-y-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--surface)] text-[var(--primary)]">
-              <BarChart3 className="h-4 w-4" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">Konu Yoğunluğu</p>
-              <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">
-                En çok çalışılan başlıklar
-              </h2>
-            </div>
-          </div>
+        <Card className="space-y-5 p-4 sm:p-6 lg:col-span-2 xl:col-span-1">
+          <AdminSection eyebrow="Konu Yoğunluğu" title="En çok çalışılan başlıklar" />
           <div className="space-y-4">
             {topics.map((topic) => (
               <div key={topic.topicId} className="rounded-[24px] border border-[var(--border)] bg-white p-4">

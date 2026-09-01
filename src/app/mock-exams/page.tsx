@@ -16,6 +16,8 @@ export default async function MockExamsPage() {
   return (
     <StudentShell
       user={user}
+      variant="compact"
+      eyebrow="Deneme"
       title="Deneme Takibi"
       description="Yaptığın denemeleri kaydet, toplam netini zaman içinde takip et."
     >
@@ -39,17 +41,21 @@ export default async function MockExamsPage() {
         <Card className="space-y-4">
           <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">Son Denemeler</h2>
           <div className="space-y-4">
-            {data.mockExams.map((exam) => (
-              <div key={exam.id} className="rounded-[24px] border border-[var(--border)] bg-white p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="font-semibold text-[var(--foreground)]">{exam.title}</p>
-                    <p className="text-sm text-[var(--muted)]">{new Intl.DateTimeFormat("tr-TR", { dateStyle: "medium" }).format(exam.createdAt)}</p>
+            {data.mockExams.length ? (
+              data.mockExams.map((exam) => (
+                <div key={exam.id} className="rounded-[24px] border border-[var(--border)] bg-white p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="font-semibold text-[var(--foreground)]">{exam.title}</p>
+                      <p className="text-sm text-[var(--muted)]">{new Intl.DateTimeFormat("tr-TR", { dateStyle: "medium" }).format(exam.createdAt)}</p>
+                    </div>
+                    <p className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--primary)]">{exam.totalNet.toFixed(2)} Net</p>
                   </div>
-                  <p className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--primary)]">{exam.totalNet.toFixed(2)} Net</p>
                 </div>
-              </div>
-            ))}
+              ))
+            ) : (
+              <p className="text-sm leading-7 text-[var(--muted)]">Henüz kayıtlı deneme yok. Soldaki formdan ilk denemeni ekleyebilirsin.</p>
+            )}
           </div>
         </Card>
       </section>

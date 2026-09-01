@@ -32,17 +32,14 @@ export default async function PdfDetailPage({
   return (
     <StudentShell
       user={user}
+      variant="compact"
+      eyebrow="Kaynak"
       title={pdf.title}
-      description={pdf.description ?? "PDF, soru modu, yorumlar ve çözüm videoları aynı akışta hazır."}
+      description={pdf.description ?? "PDF içeriğini görüntüle, yorumları incele ve çözüm videolarını izle."}
       actions={
-        <>
-          <Link href={`/pdfs/${pdf.slug}/viewer`}>
-            <Button variant="secondary">PDF&apos;yi Aç</Button>
-          </Link>
-          <Link href={`/question-mode/${pdf.slug}`}>
-            <Button>Çözmeye Başla</Button>
-          </Link>
-        </>
+        <Link href={`/pdfs/${pdf.slug}/viewer`}>
+          <Button>PDF&apos;yi Aç</Button>
+        </Link>
       }
     >
       <section className="grid w-full gap-6 lg:grid-cols-2 2xl:grid-cols-[1.05fr_0.95fr]">
@@ -147,24 +144,7 @@ export default async function PdfDetailPage({
       </section>
 
       <section className="grid w-full gap-6 lg:grid-cols-2">
-        <Card className="space-y-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">Soru Akışı</p>
-            <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--foreground)]">
-              Bu PDF içindeki sorular
-            </h2>
-          </div>
-          <div className="space-y-4">
-            {pdf.questions.map((question) => (
-              <div key={question.id} className="rounded-[24px] border border-[var(--border)] bg-white p-4">
-                <p className="font-semibold text-[var(--foreground)]">Soru {question.number}</p>
-                <p className="mt-2 text-sm leading-7 text-[var(--muted)]">{question.content}</p>
-              </div>
-            ))}
-          </div>
-        </Card>
-
-        <div className="space-y-6">
+        <div className="space-y-6 lg:col-span-2">
           <Card id="video" className="space-y-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--primary)]">Çözüm Videosu</p>
@@ -185,7 +165,7 @@ export default async function PdfDetailPage({
                   />
                 </div>
                 <p className="text-sm text-[var(--muted)]">
-                  Video çözümü izledikten sonra soru moduna dönerek aynı konudan devam edebilirsin.
+                  Çözüm videosunu izledikten sonra PDF&apos;ye dönerek aynı setten devam edebilirsin.
                 </p>
               </div>
             ) : (

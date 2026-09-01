@@ -6,10 +6,17 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatCompactNumber(value: number) {
-  return new Intl.NumberFormat("tr-TR", {
-    notation: "compact",
-    maximumFractionDigits: 1,
-  }).format(value);
+  const absolute = Math.abs(value);
+
+  if (absolute >= 1_000_000) {
+    return `${(value / 1_000_000).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} mn`;
+  }
+
+  if (absolute >= 1_000) {
+    return `${(value / 1_000).toLocaleString("tr-TR", { maximumFractionDigits: 1 })} bin`;
+  }
+
+  return value.toLocaleString("tr-TR");
 }
 
 export function formatPercent(value: number) {

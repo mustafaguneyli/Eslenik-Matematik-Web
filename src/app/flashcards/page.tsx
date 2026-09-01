@@ -12,7 +12,9 @@ export default async function FlashcardsPage() {
   return (
     <StudentShell
       user={user}
-      title="İnteraktif Formül Kartları"
+      variant="compact"
+      eyebrow="Formül Kartları"
+      title="Formül Kartları"
       description="Trigonometri, türev, integral ve temel tekrar başlıklarını dokunarak çevir, favorilerine ekle."
     >
       {cards.length ? (

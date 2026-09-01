@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
 import { SESSION_COOKIE } from "@/lib/constants";
+import { db } from "@/lib/db";
 import { verifySessionToken } from "@/lib/session";
 
 const adminRoles = new Set(["ADMIN", "SUPER_ADMIN", "CONTENT_EDITOR", "MODERATOR"]);
@@ -10,6 +11,7 @@ const studentRoutes = [
   "/dashboard",
   "/question-bank",
   "/pdfs",
+  "/dagilim",
   "/question-mode",
   "/daily-question",
   "/flashcards",
@@ -67,6 +69,21 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  if (isStudentRoute && session) {
+    const user = await db.user.findUnique({
+      where: { id: session.userId },
+      select: { id: true, isActive: true, isBanned: true },
+    });
+
+    if (!user || !user.isActive || user.isBanned) {
+      const url = new URL("/oturum/misafir", request.url);
+      url.searchParams.set("next", nextPath);
+      const response = NextResponse.redirect(url);
+      response.cookies.delete(SESSION_COOKIE);
+      return response;
+    }
+  }
+
   if (isAdminLoginRoute && session && adminRoles.has(session.role)) {
     return NextResponse.redirect(new URL("/yonetim", request.url));
   }
@@ -78,7 +95,9 @@ export async function proxy(request: NextRequest) {
   }
 
   if (isAdminRoute && session && !adminRoles.has(session.role)) {
-    return NextResponse.redirect(new URL("/", request.url));
+    const url = new URL("/yonetim-giris", request.url);
+    url.searchParams.set("next", isAllowedPath(mapAdminPath(nextPath)) ? mapAdminPath(nextPath) : "/yonetim");
+    return NextResponse.redirect(url);
   }
 
   if (isLegacyAdminRoute) {
